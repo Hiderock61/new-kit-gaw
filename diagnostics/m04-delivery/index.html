@@ -1,0 +1,2936 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'"><title>Kit Gaw | M0.4 配信検査専用</title><style>:root {
+  color-scheme: light;
+  --color-bg: #f6f0e6;
+  --color-surface: #fffdf8;
+  --color-surface-soft: #f2e6d5;
+  --color-primary: #b86f45;
+  --color-primary-dark: #8e5132;
+  --color-accent: #d6a45f;
+  --color-text: #3f3028;
+  --color-text-soft: #75645a;
+  --color-border: #d8c7b7;
+  --color-border-strong: #c7ad98;
+  --color-success-bg: #f1dfb8;
+  --color-toast-bg: #8e5132;
+  --color-toast-text: #fffdf8;
+  --radius: 11px;
+  --shadow-soft: 0 2px 7px rgba(91, 61, 43, .06);
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; background: var(--color-bg); color: var(--color-text); }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Hiragino Sans",
+    "Yu Gothic UI", Meiryo, sans-serif;
+  overflow-x: hidden;
+}
+button, input { font: inherit; color: inherit; }
+button { -webkit-tap-highlight-color: transparent; }
+
+.app-shell {
+  width: min(100%, 430px);
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: max(18px, env(safe-area-inset-top)) 16px
+    max(30px, env(safe-area-inset-bottom));
+  background: var(--color-surface);
+  overflow-x: hidden;
+}
+
+.screen { width: 100%; }
+.app-title { margin: 3px 0 20px; font-size: 25px; letter-spacing: .01em; }
+.screen-title { margin: 18px 0 6px; font-size: 24px; line-height: 1.35; overflow-wrap: anywhere; }
+.section-title { margin: 28px 0 10px; font-size: 17px; }
+.subheading { margin: 18px 0 8px; font-size: 15px; }
+.body-copy { margin: 8px 0; line-height: 1.7; overflow-wrap: anywhere; }
+.meta { color: var(--color-text-soft); font-size: 13px; line-height: 1.55; }
+.count { margin: 5px 0 12px; color: var(--color-text-soft); font-size: 14px; }
+
+.back-header {
+  min-width: 0;
+  margin: -4px 0 8px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--color-border);
+}
+.back-button, .text-link, .plain-link {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.back-button {
+  display: block;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 8px 4px;
+  color: var(--color-primary-dark);
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.text-link {
+  width: 100%;
+  min-height: 48px;
+  padding: 13px 2px;
+  text-align: left;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-primary-dark);
+  font-weight: 650;
+}
+.plain-link {
+  min-height: 44px;
+  padding: 8px 0;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  color: var(--color-primary-dark);
+}
+
+.card, .list-item, .statement-card, .topic-card {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-soft);
+}
+.card { padding: 15px; }
+.self-card {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 82px;
+  text-align: left;
+  cursor: pointer;
+}
+.self-card__body { flex: 1; min-width: 0; }
+.self-card__name { display: block; margin-bottom: 4px; font-size: 18px; font-weight: 700; }
+.chevron { flex: 0 0 auto; color: var(--color-primary-dark); }
+
+.avatar {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 50%;
+  background: var(--color-surface-soft);
+  color: var(--color-primary-dark);
+  font-weight: 750;
+}
+.avatar--large { width: 70px; height: 70px; font-size: 22px; }
+.profile-head { display: flex; gap: 15px; align-items: center; margin-top: 18px; }
+
+.stack { display: grid; gap: 10px; }
+.home-community-list {
+  display: grid;
+  gap: 6px;
+}
+.home-community-card {
+  width: 100%;
+  min-height: 52px;
+  padding: 8px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-surface);
+  box-shadow: none;
+  text-align: left;
+  cursor: pointer;
+}
+.home-community-name {
+  display: block;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.home-community-description {
+  display: block;
+  margin-top: 2px;
+  color: var(--color-text-soft);
+  font-size: 12px;
+  line-height: 1.35;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.list-item {
+  width: 100%;
+  min-height: 70px;
+  padding: 13px 14px;
+  text-align: left;
+  cursor: pointer;
+}
+.item-title { display: block; font-weight: 700; line-height: 1.45; overflow-wrap: anywhere; }
+.item-description {
+  display: block;
+  margin-top: 4px;
+  color: var(--color-text-soft);
+  font-size: 13px;
+  line-height: 1.45;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.status-label {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 3px 7px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 99px;
+  color: var(--color-primary-dark);
+  background: var(--color-success-bg);
+  font-size: 11px;
+}
+
+.topic-card, .statement-card { overflow: hidden; }
+.topic-main, .statement-main {
+  width: 100%;
+  padding: 15px;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+.excerpt {
+  display: -webkit-box;
+  margin-top: 7px;
+  color: var(--color-text-soft);
+  line-height: 1.55;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.statement-main .excerpt { -webkit-line-clamp: 3; }
+.profile-topic-list, .profile-statement-list {
+  display: grid;
+  gap: 7px;
+}
+.profile-topic-card, .profile-statement-card {
+  width: 100%;
+  border: 1px solid var(--color-border);
+  border-radius: 9px;
+  text-align: left;
+  cursor: pointer;
+}
+.profile-topic-card {
+  padding: 10px 12px;
+  background: var(--color-surface);
+  box-shadow: 0 1px 4px rgba(91, 61, 43, .04);
+}
+.profile-topic-title {
+  display: block;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.profile-topic-excerpt {
+  display: -webkit-box;
+  margin-top: 4px;
+  color: var(--color-text-soft);
+  font-size: 13px;
+  line-height: 1.45;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.profile-statement-card {
+  padding: 10px 12px 11px;
+  border-left: 3px solid var(--color-border-strong);
+  background: var(--color-surface-soft);
+  box-shadow: none;
+}
+.profile-statement-topic {
+  display: block;
+  color: var(--color-primary-dark);
+  font-size: 12px;
+  line-height: 1.4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.profile-statement-body {
+  display: -webkit-box;
+  margin-top: 5px;
+  font-size: 14px;
+  font-weight: 550;
+  line-height: 1.55;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+.person-mini {
+  width: 100%;
+  min-height: 58px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 15px;
+  border: 0;
+  border-top: 1px solid var(--color-border);
+  background: var(--color-surface-soft);
+  text-align: left;
+  cursor: pointer;
+}
+.person-mini .avatar { width: 34px; height: 34px; font-size: 13px; }
+.person-mini__name { font-weight: 650; }
+.person-mini__hint { margin-left: auto; color: var(--color-primary-dark); font-size: 12px; }
+.person-mini--static { cursor: default; }
+.read-hint { display: block; margin-top: 10px; font-size: 13px; font-weight: 650; }
+
+.context-banner {
+  margin: 18px 0 28px;
+  padding: 14px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius);
+  background: var(--color-surface-soft);
+}
+.context-banner p { margin: 0 0 7px; font-weight: 650; }
+.context-banner .plain-link { width: 100%; }
+
+.empty-state {
+  padding: 18px 14px;
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius);
+  color: var(--color-text-soft);
+  line-height: 1.55;
+}
+
+.search-field {
+  width: 100%;
+  min-height: 48px;
+  margin: 14px 0 16px;
+  padding: 11px 12px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 8px;
+  background: var(--color-surface-soft);
+}
+.categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0 0 14px;
+}
+.category-button {
+  flex: 0 0 auto;
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 99px;
+  background: var(--color-surface-soft);
+  cursor: pointer;
+}
+.category-button.is-active {
+  border-color: var(--color-primary-dark);
+  background: var(--color-primary-dark);
+  color: var(--color-surface);
+}
+
+.detail-links {
+  display: grid;
+  gap: 10px;
+  margin: 20px 0;
+  padding-top: 18px;
+  border-top: 1px solid var(--color-border);
+}
+.detail-link {
+  min-height: 48px;
+  padding: 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-surface);
+  color: var(--color-primary-dark);
+  text-align: left;
+  cursor: pointer;
+}
+.statement-full {
+  margin: 18px 0 8px;
+  padding: 16px 0;
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+  font-size: 17px;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.footprint-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.footprint-item__body { flex: 1; min-width: 0; }
+
+.viewer-switch {
+  margin-top: 34px;
+  padding: 12px;
+  border: 1px dashed var(--color-border);
+  border-radius: 8px;
+  color: var(--color-text-soft);
+  font-size: 12px;
+}
+.viewer-switch p { margin: 0 0 4px; }
+.viewer-select-label {
+  display: block;
+  margin-top: 8px;
+}
+.viewer-select {
+  width: 100%;
+  min-height: 40px;
+  margin-top: 5px;
+  padding: 7px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: 7px;
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+.viewer-switch button {
+  min-height: 40px;
+  padding: 7px 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-text-soft);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.toast {
+  position: fixed;
+  z-index: 10;
+  left: 50%;
+  bottom: max(22px, env(safe-area-inset-bottom));
+  max-width: calc(100% - 32px);
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: var(--color-toast-bg);
+  color: var(--color-toast-text);
+  font-size: 14px;
+  line-height: 1.4;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 8px);
+  transition: opacity .16s ease, transform .16s ease;
+}
+.toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+@media (hover: hover) {
+  .back-button:hover, .text-link:hover, .plain-link:hover { color: var(--color-primary); }
+  .home-community-card:hover, .profile-topic-card:hover, .profile-statement-card:hover,
+  .list-item:hover, .topic-main:hover, .statement-main:hover, .detail-link:hover {
+    background: var(--color-surface-soft);
+  }
+}
+.home-community-card:active, .profile-topic-card:active, .profile-statement-card:active,
+.list-item:active, .topic-main:active, .statement-main:active, .detail-link:active {
+  background: var(--color-surface-soft);
+}
+
+.error-box { margin-top: 40px; }
+@media (min-width: 600px) {
+  body { padding: 24px 0; }
+  .app-shell { min-height: calc(100dvh - 48px); border: 1px solid var(--color-border); }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { scroll-behavior: auto !important; transition: none !important; }
+}
+
+/* ===== Stage 15: HOME self-card white + blue border test ===== */
+:root {
+  --color-home-profile-border: #3568c8;
+  --color-home-profile-link: #2f5fb8;
+  --color-home-profile-bg: #ffffff;
+}
+
+.self-card {
+  background: var(--color-home-profile-bg);
+  border: 2px solid var(--color-home-profile-border);
+  box-shadow: none;
+}
+
+.self-card .chevron {
+  color: var(--color-home-profile-link);
+}
+
+.self-card:focus-visible {
+  outline: 3px solid rgba(53, 104, 200, 0.24);
+  outline-offset: 3px;
+}
+
+.self-card:active {
+  background: #f8fbff;
+}
+
+
+/* ===== Stage 16 pilot: brand UI (HOME + footprints + paw) ===== */
+:root {
+  --brand-bg: #f7f5f0;
+  --brand-card: #ffffff;
+  --brand-text: #2b2623;
+  --brand-blue: #2a52be;
+  --brand-blue-soft: #eef3ff;
+  --brand-terra: #d96b43;
+  --brand-muted: #8c857b;
+  --brand-line: #e0dcd5;
+}
+
+/* Pilot only: keep the app structure, refresh the HOME surface. */
+.screen:has(.app-title) {
+  color: var(--brand-text);
+}
+.app-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--brand-text);
+  letter-spacing: .005em;
+}
+.app-title::after {
+  content: "🐾";
+  font-size: .7em;
+  line-height: 1;
+  transform: translateY(-1px);
+}
+
+/* White-paper card with ink-blue navigation cue. */
+.self-card {
+  border-color: var(--brand-line);
+  border-left: 3px solid var(--brand-blue);
+  background: var(--brand-card);
+  box-shadow: none;
+}
+.self-card .chevron { color: var(--brand-blue); }
+
+/* HOME: links become one consistent ink-blue. */
+.screen:has(.app-title) .text-link,
+.screen:has(.app-title) .plain-link {
+  color: var(--brand-blue);
+}
+.screen:has(.app-title) .home-community-card {
+  border-color: var(--brand-line);
+  background: var(--brand-card);
+}
+.screen:has(.app-title) .home-community-description,
+.screen:has(.app-title) .meta {
+  color: var(--brand-muted);
+}
+
+/* The first HOME section is the footprint entrance. */
+.app-title + .self-card + .section-title::before {
+  content: "🐾 ";
+  color: var(--brand-terra);
+}
+
+/* Footprint screen: brand cue without turning it into a pet UI. */
+.screen:has(.footprint-item) .screen-title::before {
+  content: "🐾 ";
+  color: var(--brand-terra);
+}
+.screen:has(.footprint-item) .count { color: var(--brand-muted); }
+.screen:has(.footprint-item) .footprint-item {
+  border-color: var(--brand-line);
+  background: var(--brand-card);
+  box-shadow: none;
+}
+.screen:has(.footprint-item) .footprint-item .chevron {
+  color: var(--brand-blue);
+}
+
+/* Footprint feedback: a single transient paw is safe and memorable. */
+.toast {
+  background: var(--brand-blue);
+  color: #ffffff;
+  box-shadow: 0 8px 24px rgba(42, 82, 190, .18);
+}
+.toast::before {
+  content: "🐾 ";
+}
+
+@media (hover: hover) {
+  .screen:has(.app-title) .home-community-card:hover,
+  .screen:has(.footprint-item) .footprint-item:hover {
+    background: var(--brand-blue-soft);
+  }
+}
+
+/* New Kit Gaw — Stage 17: brand UI rules + all-screen rollout */
+
+:root {
+  --color-bg: #fff6ec;
+  --color-surface: #ffffff;
+  --color-surface-soft: #fff0dc;
+  --color-primary: #ff8a4c;
+  --color-primary-dark: #5a3828;
+  --color-accent: #ffd272;
+  --color-text: #30251f;
+  --color-text-soft: #7f6d62;
+  --color-border: #eadfce;
+  --color-border-strong: #d7b992;
+  --color-success-bg: #fff0bd;
+  --color-toast-bg: #2f6db2;
+  --color-toast-text: #ffffff;
+  --radius: 12px;
+  --shadow-soft: 0 4px 14px rgba(103, 75, 49, .08);
+
+  --gaw-blue: #2f6db2;
+  --gaw-blue-soft: #eaf3ff;
+  --gaw-orange: #ff8a4c;
+  --gaw-yellow: #ffd272;
+  --gaw-mint: #bfead6;
+  --gaw-peach: #ffd9c7;
+  --gaw-sky: #d7e8ff;
+  --gaw-ink: #30251f;
+  --gaw-paper: #ffffff;
+  --gaw-cream: #fff6ec;
+}
+
+html, body {
+  background: var(--gaw-cream);
+}
+
+body {
+  color: var(--gaw-ink);
+}
+
+.app-shell {
+  background:
+    radial-gradient(circle at 92% 7%, rgba(255, 210, 114, .22) 0 34px, transparent 35px),
+    radial-gradient(circle at 6% 24%, rgba(255, 138, 76, .10) 0 42px, transparent 43px),
+    radial-gradient(circle at 96% 54%, rgba(191, 234, 214, .18) 0 38px, transparent 39px),
+    linear-gradient(180deg, #fffaf3 0%, #fff6ec 100%);
+}
+
+/* Editorial title language */
+.app-title {
+  margin-bottom: 18px;
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: -.015em;
+}
+.app-title::after {
+  content: "🐾";
+  color: var(--gaw-orange);
+  filter: saturate(.9);
+}
+
+.screen-title,
+.section-title,
+.subheading {
+  color: var(--gaw-ink);
+}
+.section-title {
+  letter-spacing: .01em;
+}
+
+/* Navigation color language */
+.text-link,
+.plain-link,
+.detail-link,
+.self-card .chevron,
+.footprint-item .chevron {
+  color: var(--gaw-blue);
+}
+.back-button {
+  color: #8b684f;
+}
+
+/* Shared paper cards */
+.card,
+.list-item,
+.statement-card,
+.topic-card,
+.profile-topic-card,
+.profile-statement-card,
+.detail-link,
+.footprint-item,
+.home-community-card {
+  border-color: var(--color-border);
+  background: var(--gaw-paper);
+  box-shadow: var(--shadow-soft);
+}
+
+/* Current-user card keeps the blue navigation rail */
+.self-card {
+  border: 1px solid var(--color-border);
+  border-left: 4px solid var(--gaw-blue);
+  border-radius: 14px;
+  background: var(--gaw-paper);
+  box-shadow: 0 5px 18px rgba(76, 62, 47, .08);
+}
+.avatar {
+  border-color: #e9c7a8;
+  background: linear-gradient(145deg, #fff0dc, #ffe0cf);
+  color: #7d4427;
+}
+
+/* HOME gets the playful community “street-sign” treatment. */
+.home-community-list {
+  gap: 8px;
+}
+.home-community-card {
+  position: relative;
+  min-height: 64px;
+  padding: 10px 34px 10px 62px;
+  overflow: hidden;
+  border-radius: 12px;
+  transition: transform .14s ease, box-shadow .14s ease, background .14s ease;
+}
+.home-community-card::before {
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font-size: 20px;
+  transform: translateY(-50%);
+  content: "✦";
+}
+.home-community-card::after {
+  content: "›";
+  position: absolute;
+  right: 13px;
+  top: 50%;
+  color: #8a6349;
+  font-size: 27px;
+  font-weight: 400;
+  transform: translateY(-53%);
+}
+.home-community-card:nth-child(1)::before { content: "🎬"; background: var(--gaw-peach); }
+.home-community-card:nth-child(2)::before { content: "🍜"; background: #ffe4a8; }
+.home-community-card:nth-child(3)::before { content: "👟"; background: var(--gaw-mint); }
+.home-community-card:nth-child(4)::before { content: "💻"; background: var(--gaw-sky); }
+.home-community-name {
+  font-size: 15px;
+  color: var(--gaw-ink);
+}
+.home-community-description {
+  color: var(--color-text-soft);
+  font-size: 12px;
+}
+
+/* Footprints are the mascot/brand moment, without turning every screen into a pet UI. */
+.app-title + .self-card + .section-title::before,
+.screen:has(.footprint-item) .screen-title::before {
+  content: "🐾 ";
+  color: var(--gaw-orange);
+}
+.footprint-item {
+  border-radius: 12px;
+}
+.toast {
+  background: var(--gaw-blue);
+  color: #fff;
+  box-shadow: 0 8px 24px rgba(47, 109, 178, .20);
+}
+.toast::before {
+  content: "🐾 ";
+}
+
+/* Profile activity stays readable but gains a little magazine rhythm. */
+.profile-topic-card {
+  border-left: 3px solid var(--gaw-blue);
+  background: #fff;
+}
+.profile-statement-card {
+  border-left: 3px solid var(--gaw-orange);
+  background: #fff9f2;
+}
+.profile-statement-topic {
+  color: #a95b33;
+}
+
+/* Context, filters and empty states */
+.context-banner {
+  border-color: #efd2ab;
+  background: #fff4df;
+}
+.search-field {
+  border-color: #e6d9c9;
+  background: #fffdf9;
+}
+.category-button {
+  border-color: #eadfce;
+  background: #fff8ef;
+}
+.category-button.is-active {
+  border-color: var(--gaw-blue);
+  background: var(--gaw-blue);
+  color: #fff;
+}
+.status-label {
+  border-color: #e7c98b;
+  background: #fff0bd;
+  color: #7b5621;
+}
+.empty-state {
+  border-color: #dfc7aa;
+  background: rgba(255,255,255,.44);
+}
+
+/* Demo-only area stays visibly secondary. */
+.viewer-switch {
+  border-color: #efb866;
+  background: rgba(255, 248, 230, .78);
+  color: #7c6b5f;
+}
+.viewer-select {
+  border-color: #e8d9c4;
+  background: #fff;
+}
+
+/* Light touch interactions. */
+.home-community-card:active,
+.list-item:active,
+.topic-main:active,
+.statement-main:active,
+.profile-topic-card:active,
+.profile-statement-card:active,
+.detail-link:active {
+  background: #fff5e7;
+}
+
+@media (hover: hover) {
+  .home-community-card:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 7px 18px rgba(103, 75, 49, .11);
+    background: #fffdf9;
+  }
+  .text-link:hover,
+  .plain-link:hover,
+  .detail-link:hover {
+    color: #1f5d9f;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-community-card { transition: none; }
+}
+
+/* New Kit Gaw — Stage 28: Click component sizing + light profile rollout.
+   Information remains primary; profile gets only two quiet mascot moments. */
+
+:root {
+  --click-move-w: 118px;
+  --click-move-h: 110px;
+  --click-sniff-w: 94px;
+  --click-sniff-h: 82px;
+  --click-card-w: 62px;
+  --click-card-h: 58px;
+  --click-rest-w: 82px;
+  --click-rest-h: 72px;
+  --click-box-w: 76px;
+  --click-box-h: 82px;
+  --click-wait-w: 60px;
+  --click-wait-h: 56px;
+  --click-peek-w: 56px;
+  --click-peek-h: 52px;
+  --click-clear-text: 12px;
+}
+
+/* 1) click-move: HOME header movement cue. */
+.screen:has(.app-title) .app-title {
+  position: relative;
+  min-height: 96px;
+  margin-bottom: 10px;
+  padding: 14px 126px 0 0;
+  line-height: 1.05;
+  white-space: nowrap;
+}
+.screen:has(.app-title) .app-title::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 5px;
+  right: -2px;
+  width: var(--click-move-w);
+  height: var(--click-move-h);
+  background: url("assets/gaw-skate.webp") center / contain no-repeat;
+  pointer-events: none;
+}
+
+/* Profile card stays information-first. */
+.screen:has(.app-title) .self-card {
+  position: relative;
+  min-height: 82px;
+  padding-right: 15px;
+  overflow: visible;
+}
+.screen:has(.app-title) .self-card::after {
+  content: none;
+}
+.screen:has(.app-title) .self-card .avatar,
+.screen:has(.app-title) .self-card .self-card__body,
+.screen:has(.app-title) .self-card .chevron {
+  position: relative;
+  z-index: 2;
+}
+.screen:has(.app-title) .self-card .chevron {
+  max-width: none;
+  font-size: inherit;
+  line-height: inherit;
+  white-space: nowrap;
+}
+
+/* 2) click-sniff: strongest functional match for footprints. */
+.screen:has(.app-title) .app-title + .self-card + .section-title {
+  position: relative;
+  min-height: 82px;
+  margin-top: 30px;
+  margin-bottom: 0;
+  padding-top: 22px;
+  padding-right: calc(var(--click-sniff-w) + var(--click-clear-text));
+}
+.screen:has(.app-title) .app-title + .self-card + .section-title::after {
+  content: "";
+  position: absolute;
+  right: 2px;
+  bottom: -3px;
+  width: var(--click-sniff-w);
+  height: var(--click-sniff-h);
+  background: url("assets/gaw-sniff.webp") center bottom / contain no-repeat;
+  pointer-events: none;
+}
+.screen:has(.app-title) .app-title + .self-card + .section-title + .text-link {
+  position: relative;
+  margin-top: -10px;
+}
+.screen:has(.app-title) .app-title + .self-card + .section-title + .text-link::after {
+  content: "·  🐾  ·  🐾";
+  position: absolute;
+  right: 4px;
+  bottom: 13px;
+  color: rgba(255, 138, 76, .55);
+  font-size: 10px;
+  letter-spacing: 1px;
+  pointer-events: none;
+}
+
+/* 3) Community-card pilot.
+   Left pictogram = information. Right Click = atmosphere.
+   Dedicated movie/food assets are still pending; these remain temporary role substitutes. */
+.screen:has(.app-title) .home-community-card {
+  isolation: isolate;
+}
+.screen:has(.app-title) .home-community-card:nth-child(1),
+.screen:has(.app-title) .home-community-card:nth-child(2) {
+  min-height: 76px;
+  padding-right: calc(var(--click-card-w) + 32px);
+}
+.screen:has(.app-title) .home-community-card:nth-child(1) .home-community-description,
+.screen:has(.app-title) .home-community-card:nth-child(2) .home-community-description {
+  position: relative;
+  z-index: 2;
+}
+.screen:has(.app-title) .home-community-card:nth-child(1) .home-community-description::after,
+.screen:has(.app-title) .home-community-card:nth-child(2) .home-community-description::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  right: calc(-1 * (var(--click-card-w) + var(--click-clear-text)));
+  bottom: -7px;
+  width: var(--click-card-w);
+  height: var(--click-card-h);
+  background-position: center bottom;
+  background-size: contain;
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+.screen:has(.app-title) .home-community-card:nth-child(1) .home-community-description::after {
+  background-image: url("assets/click-community.webp");
+}
+.screen:has(.app-title) .home-community-card:nth-child(2) .home-community-description::after {
+  background-image: url("assets/gaw-sniff.webp");
+}
+
+/* 4) click-rest: lower HOME encounter beside Explore. */
+.screen:has(.app-title) .text-link:has(+ .viewer-switch) {
+  position: relative;
+  min-height: 82px;
+  padding-right: calc(var(--click-rest-w) + 14px);
+}
+.screen:has(.app-title) .text-link:has(+ .viewer-switch)::after {
+  content: "";
+  position: absolute;
+  right: 6px;
+  bottom: 3px;
+  width: var(--click-rest-w);
+  height: var(--click-rest-h);
+  background: url("assets/gaw-rest.webp") center bottom / contain no-repeat;
+  pointer-events: none;
+}
+
+/* click-box: test-only / backstage role. */
+.screen:has(.app-title) .viewer-switch {
+  position: relative;
+  min-height: 100px;
+  padding-right: calc(var(--click-box-w) + 16px);
+  overflow: hidden;
+}
+.screen:has(.app-title) .viewer-switch::after {
+  content: "";
+  position: absolute;
+  right: 6px;
+  bottom: 3px;
+  width: var(--click-box-w);
+  height: var(--click-box-h);
+  background-image: url("assets/click-box.webp");
+  background-repeat: no-repeat;
+  background-position: left bottom;
+  background-size: auto var(--click-box-h);
+  opacity: .72;
+  pointer-events: none;
+}
+
+/* ===== Stage 28: PROFILE =====
+   Person is the subject. Click appears only in spare vertical space and never replaces the avatar. */
+
+/* click-wait: a quiet resident below the profile introduction.
+   It does not reduce the bio width; we create breathing room underneath instead. */
+.screen:has(.profile-head) .profile-head {
+  position: relative;
+  margin-bottom: calc(var(--click-wait-h) - 10px);
+}
+.screen:has(.profile-head) .profile-head::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  right: 4px;
+  bottom: calc(-1 * (var(--click-wait-h) - 4px));
+  width: var(--click-wait-w);
+  height: var(--click-wait-h);
+  background: url("assets/click-home.webp") center bottom / contain no-repeat;
+  opacity: .92;
+  pointer-events: none;
+}
+
+/* click-peek: small observer beside the first community heading only. */
+.screen:has(.profile-head) .profile-head + .section-title {
+  position: relative;
+  min-height: var(--click-peek-h);
+  padding-top: 16px;
+  padding-right: calc(var(--click-peek-w) + 14px);
+}
+.screen:has(.profile-head) .profile-head + .section-title::after {
+  content: "";
+  position: absolute;
+  right: 2px;
+  bottom: -2px;
+  width: var(--click-peek-w);
+  height: var(--click-peek-h);
+  background: url("assets/click-community.webp") center bottom / contain no-repeat;
+  opacity: .86;
+  pointer-events: none;
+}
+
+/* No mascot on topic or statement cards in profile. Text stays the main event. */
+.screen:has(.profile-head) .profile-topic-card::after,
+.screen:has(.profile-head) .profile-statement-card::after {
+  content: none;
+}
+
+@media (max-width: 375px) {
+  :root {
+    --click-move-w: 104px;
+    --click-move-h: 98px;
+    --click-sniff-w: 82px;
+    --click-sniff-h: 72px;
+    --click-card-w: 56px;
+    --click-card-h: 52px;
+    --click-rest-w: 72px;
+    --click-rest-h: 64px;
+    --click-box-w: 68px;
+    --click-box-h: 74px;
+    --click-wait-w: 54px;
+    --click-wait-h: 50px;
+    --click-peek-w: 50px;
+    --click-peek-h: 46px;
+    --click-clear-text: 10px;
+  }
+
+  .screen:has(.app-title) .app-title {
+    min-height: 90px;
+    padding-right: 108px;
+    font-size: 25px;
+  }
+  .screen:has(.app-title) .app-title::before {
+    top: 6px;
+  }
+  .screen:has(.app-title) .self-card {
+    min-height: 82px;
+    padding-right: 15px;
+  }
+  .screen:has(.app-title) .self-card .chevron {
+    max-width: none;
+    font-size: 13px;
+  }
+  .screen:has(.app-title) .app-title + .self-card + .section-title {
+    min-height: 76px;
+    margin-top: 26px;
+  }
+  .screen:has(.app-title) .home-community-card:nth-child(1),
+  .screen:has(.app-title) .home-community-card:nth-child(2) {
+    min-height: 72px;
+    padding-right: calc(var(--click-card-w) + 28px);
+  }
+  .screen:has(.app-title) .home-community-card:nth-child(1) .home-community-description::after,
+  .screen:has(.app-title) .home-community-card:nth-child(2) .home-community-description::after {
+    right: calc(-1 * (var(--click-card-w) + var(--click-clear-text)));
+  }
+  .screen:has(.app-title) .text-link:has(+ .viewer-switch) {
+    min-height: 76px;
+    padding-right: calc(var(--click-rest-w) + 12px);
+  }
+  .screen:has(.app-title) .viewer-switch {
+    padding-right: calc(var(--click-box-w) + 14px);
+  }
+
+  .screen:has(.profile-head) .profile-head {
+    margin-bottom: calc(var(--click-wait-h) - 8px);
+  }
+  .screen:has(.profile-head) .profile-head + .section-title {
+    min-height: var(--click-peek-h);
+    padding-right: calc(var(--click-peek-w) + 12px);
+  }
+}
+
+/* New Kit Gaw — Stage 29: Footprints scene.
+   Footprints are Click's strongest semantic scene: trace, presence, and quiet discovery. */
+
+/* Non-empty footprint screen: one sniffing Click in the heading area. */
+.screen:has(.footprint-item) .screen-title {
+  position: relative;
+  min-height: 88px;
+  margin-bottom: 0;
+  padding-top: 18px;
+  padding-right: 112px;
+}
+.screen:has(.footprint-item) .screen-title::after {
+  content: "";
+  position: absolute;
+  right: 2px;
+  bottom: -4px;
+  width: 96px;
+  height: 82px;
+  background: url("assets/gaw-sniff.webp") center bottom / contain no-repeat;
+  pointer-events: none;
+}
+
+/* The count becomes a quiet trail marker rather than another mascot scene. */
+.screen:has(.footprint-item) > .count {
+  position: relative;
+  min-height: 28px;
+  margin-top: 0;
+  margin-bottom: 16px;
+  padding-right: 112px;
+}
+.screen:has(.footprint-item) > .count::after {
+  content: "🐾  ·  🐾  ·  🐾";
+  position: absolute;
+  right: 5px;
+  top: 1px;
+  color: rgba(255, 138, 76, .50);
+  font-size: 10px;
+  letter-spacing: 1px;
+  pointer-events: none;
+}
+
+/* Footprint cards read as a trail. The newest visit is slightly warmer. */
+.screen:has(.footprint-item) .stack {
+  position: relative;
+}
+.screen:has(.footprint-item) .footprint-item {
+  position: relative;
+  min-height: 72px;
+}
+.screen:has(.footprint-item) .footprint-item:first-child {
+  border-left: 3px solid var(--gaw-orange, #ff8a4c);
+  background: #fffaf4;
+}
+.screen:has(.footprint-item) .footprint-item:first-child .meta {
+  color: #a95b33;
+  font-weight: 650;
+}
+.screen:has(.footprint-item) .footprint-item:not(:last-child)::after {
+  content: "·  🐾";
+  position: absolute;
+  z-index: 3;
+  left: 19px;
+  bottom: -13px;
+  color: rgba(255, 138, 76, .42);
+  font-size: 9px;
+  letter-spacing: 1px;
+  pointer-events: none;
+}
+.screen:has(.footprint-item) .stack {
+  gap: 16px;
+}
+
+/* Zero-state fallback for counted empty lists.
+   In the current demo structure this covers the footprint zero state without JS changes.
+   Click waits quietly; no new tap target is introduced. */
+.screen:has(> .back-header + .screen-title + .count + .stack > .empty-state:only-child)
+  > .stack > .empty-state:only-child {
+  position: relative;
+  min-height: 122px;
+  padding-right: 104px;
+}
+.screen:has(> .back-header + .screen-title + .count + .stack > .empty-state:only-child)
+  > .stack > .empty-state:only-child::after {
+  content: "";
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  width: 76px;
+  height: 72px;
+  background: url("assets/click-home.webp") center bottom / contain no-repeat;
+  opacity: .92;
+  pointer-events: none;
+}
+
+@media (max-width: 375px) {
+  .screen:has(.footprint-item) .screen-title {
+    min-height: 80px;
+    padding-right: 98px;
+  }
+  .screen:has(.footprint-item) .screen-title::after {
+    width: 84px;
+    height: 72px;
+  }
+  .screen:has(.footprint-item) > .count {
+    padding-right: 98px;
+  }
+  .screen:has(> .back-header + .screen-title + .count + .stack > .empty-state:only-child)
+    > .stack > .empty-state:only-child {
+    min-height: 112px;
+    padding-right: 92px;
+  }
+  .screen:has(> .back-header + .screen-title + .count + .stack > .empty-state:only-child)
+    > .stack > .empty-state:only-child::after {
+    width: 68px;
+    height: 64px;
+  }
+}
+
+/* New Kit Gaw — Stage 30: community detail Click presence.
+   Community pages belong to the people and topics. Click stays nearby like another resident,
+   using vertical whitespace instead of taking text width. */
+
+/* Community detail has the unique structure:
+   back header -> screen title -> body copy.
+   This avoids changing profile/topic/statement screens. */
+.screen:has(> .back-header + .screen-title + .body-copy) > .screen-title {
+  position: relative;
+  margin-bottom: 2px;
+}
+
+/* click-peek / community resident.
+   It gets its own small row after the title, so long community names keep the full width. */
+.screen:has(> .back-header + .screen-title + .body-copy) > .screen-title::after {
+  content: "";
+  display: block;
+  width: 78px;
+  height: 66px;
+  margin: 2px 2px -8px auto;
+  background: url("assets/click-community.webp") center bottom / contain no-repeat;
+  pointer-events: none;
+}
+
+/* The community description remains full-width and information-first. */
+.screen:has(> .back-header + .screen-title + .body-copy) > .body-copy {
+  width: 100%;
+  margin-top: 4px;
+}
+
+/* The membership label reads like a small resident badge without becoming mascot-heavy. */
+.screen:has(> .back-header + .screen-title + .body-copy) > .status-label::before {
+  content: "🐾 ";
+  font-size: .9em;
+}
+
+/* Topic-area headings get only a tiny trace cue. No extra Click inside topic cards. */
+.screen:has(> .back-header + .screen-title + .body-copy) > .section-title::before {
+  content: "· ";
+  color: rgba(255, 138, 76, .7);
+}
+
+@media (max-width: 375px) {
+  .screen:has(> .back-header + .screen-title + .body-copy) > .screen-title::after {
+    width: 70px;
+    height: 60px;
+    margin-top: 0;
+  }
+}
+
+/* New Kit Gaw — Stage 31: topic / statement Click presence.
+   Reading is the main event here. Click appears only at quiet transition points:
+   an empty conversation, or the end of a finished read. */
+
+/* Topic detail is uniquely:
+   back header -> community link -> topic title -> body copy. */
+.screen:has(> .back-header + .plain-link + .screen-title + .body-copy) > .section-title {
+  position: relative;
+}
+
+/* Keep active discussions clean. The section heading gets only a tiny trace cue. */
+.screen:has(> .back-header + .plain-link + .screen-title + .body-copy) > .section-title::after {
+  content: "  ·  🐾";
+  color: rgba(255, 138, 76, .58);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: .08em;
+}
+
+/* No statements yet: click-wait occupies the empty-state breathing room.
+   It is added after the message instead of stealing text width. */
+.screen:has(> .back-header + .plain-link + .screen-title + .body-copy) > .stack > .empty-state::after {
+  content: "";
+  display: block;
+  width: 70px;
+  height: 62px;
+  margin: 8px 2px -4px auto;
+  background: url("assets/click-home.webp") center bottom / contain no-repeat;
+  opacity: .92;
+  pointer-events: none;
+}
+
+/* Statement detail is uniquely:
+   back header -> detail links -> speaker heading -> person mini -> full statement. */
+.screen:has(> .back-header + .detail-links + .subheading) > .statement-full {
+  position: relative;
+}
+
+/* The final navigation block is the reading-end whitespace.
+   click-rest sits after the links, never beside or over the statement itself. */
+.screen:has(> .back-header + .detail-links + .subheading) > .detail-links:last-child::after {
+  content: "";
+  display: block;
+  justify-self: end;
+  width: 78px;
+  height: 66px;
+  margin-top: 4px;
+  background: url("assets/gaw-rest.webp") center bottom / contain no-repeat;
+  opacity: .9;
+  pointer-events: none;
+}
+
+/* A tiny trail marks the end without turning reading into mascot decoration. */
+.screen:has(> .back-header + .detail-links + .subheading) > .detail-links:last-child::before {
+  content: "·  🐾  ·";
+  justify-self: end;
+  margin: 2px 8px -6px 0;
+  color: rgba(255, 138, 76, .5);
+  font-size: 10px;
+  letter-spacing: 1px;
+  pointer-events: none;
+}
+
+@media (max-width: 375px) {
+  .screen:has(> .back-header + .plain-link + .screen-title + .body-copy) > .stack > .empty-state::after {
+    width: 64px;
+    height: 56px;
+  }
+
+  .screen:has(> .back-header + .detail-links + .subheading) > .detail-links:last-child::after {
+    width: 70px;
+    height: 60px;
+  }
+}
+
+/* New Kit Gaw — Stage 32: community-specific atmosphere.
+   Goal: make communities feel like places in one town, without turning every card into a mascot panel. */
+
+/* Category accents are information, not decoration. */
+[data-community-category="文化"] { --community-accent: #f3b39a; --community-soft: #fff0e9; }
+[data-community-category="スポーツ"] { --community-accent: #9ed7bc; --community-soft: #eefaf4; }
+[data-community-category="地域"] { --community-accent: #c9b7e8; --community-soft: #f7f2ff; }
+[data-community-category="食"] { --community-accent: #f2c66f; --community-soft: #fff8df; }
+[data-community-category="仕事"] { --community-accent: #9fc8ee; --community-soft: #eef7ff; }
+[data-community-category="生活"] { --community-accent: #d8b99c; --community-soft: #faf2ea; }
+[data-community-category="ゲーム"] { --community-accent: #aeb7ef; --community-soft: #f1f3ff; }
+[data-community-category="旅行"] { --community-accent: #9fd9d3; --community-soft: #eefaf9; }
+
+/* Community rows get a tiny street-sign rail. The original content width stays intact. */
+.list-item[data-community-category] {
+  box-shadow: inset 3px 0 0 var(--community-accent, #eadfce), var(--shadow-soft);
+}
+.list-item[data-community-category]:active {
+  background: var(--community-soft, #fff8ef);
+}
+
+/* HOME already has strong category pictograms. Add only a faint category rail. */
+.home-community-card[data-community-category] {
+  box-shadow: inset 3px 0 0 var(--community-accent, #eadfce), var(--shadow-soft);
+}
+
+/* Community detail becomes a tiny "address" in the Kit Gaw town. */
+.community-world {
+  position: relative;
+  isolation: isolate;
+}
+.community-world::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 56px;
+  right: -8px;
+  width: 86px;
+  height: 86px;
+  border-top: 1px solid color-mix(in srgb, var(--community-accent, #d7b992) 34%, transparent);
+  border-right: 1px solid color-mix(in srgb, var(--community-accent, #d7b992) 34%, transparent);
+  border-radius: 0 18px 0 0;
+  opacity: .55;
+  pointer-events: none;
+}
+
+.community-world > .screen-title::before {
+  content: var(--community-sign, "COMMUNITY");
+  display: block;
+  width: fit-content;
+  margin-bottom: 7px;
+  padding: 3px 8px 2px;
+  border: 1px solid color-mix(in srgb, var(--community-accent, #d7b992) 75%, #ffffff);
+  border-radius: 4px;
+  background: var(--community-soft, #fff8ef);
+  color: #715f54;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .12em;
+  line-height: 1.35;
+}
+
+/* Representative places get their own sign language. */
+.community-world[data-community-id="movie"] { --community-sign: "FILM"; }
+.community-world[data-community-id="chinese"] { --community-sign: "NOODLES"; }
+.community-world[data-community-id="morningRun"] { --community-sign: "RUN"; }
+.community-world[data-community-id="remoteWork"] { --community-sign: "DESK"; }
+.community-world[data-community-id="liveHouse"] { --community-sign: "LIVE"; }
+.community-world[data-community-id="koenji"] { --community-sign: "KOENJI"; }
+.community-world[data-community-id="reading"] { --community-sign: "BOOKS"; }
+.community-world[data-community-id="cafe"] { --community-sign: "CAFE"; }
+.community-world[data-community-id="photo"] { --community-sign: "PHOTO"; }
+.community-world[data-community-id="sento"] { --community-sign: "SENTO"; }
+.community-world[data-community-id="bike"] { --community-sign: "RIDE"; }
+.community-world[data-community-id="garden"] { --community-sign: "GARDEN"; }
+
+/* Fallback signs for communities without a dedicated word yet. */
+.community-world[data-community-category="文化"] { --community-sign: "CULTURE"; }
+.community-world[data-community-category="スポーツ"] { --community-sign: "SPORT"; }
+.community-world[data-community-category="地域"] { --community-sign: "LOCAL"; }
+.community-world[data-community-category="食"] { --community-sign: "FOOD"; }
+.community-world[data-community-category="仕事"] { --community-sign: "WORK"; }
+.community-world[data-community-category="生活"] { --community-sign: "LIFE"; }
+.community-world[data-community-category="ゲーム"] { --community-sign: "GAME"; }
+.community-world[data-community-category="旅行"] { --community-sign: "TRIP"; }
+
+/* Re-apply named signs after category fallback rules. */
+.community-world[data-community-id="movie"] { --community-sign: "FILM"; }
+.community-world[data-community-id="chinese"] { --community-sign: "NOODLES"; }
+.community-world[data-community-id="morningRun"] { --community-sign: "RUN"; }
+.community-world[data-community-id="remoteWork"] { --community-sign: "DESK"; }
+.community-world[data-community-id="liveHouse"] { --community-sign: "LIVE"; }
+.community-world[data-community-id="koenji"] { --community-sign: "KOENJI"; }
+.community-world[data-community-id="reading"] { --community-sign: "BOOKS"; }
+.community-world[data-community-id="cafe"] { --community-sign: "CAFE"; }
+.community-world[data-community-id="photo"] { --community-sign: "PHOTO"; }
+.community-world[data-community-id="sento"] { --community-sign: "SENTO"; }
+.community-world[data-community-id="bike"] { --community-sign: "RIDE"; }
+.community-world[data-community-id="garden"] { --community-sign: "GARDEN"; }
+
+@media (max-width: 375px) {
+  .community-world::after {
+    width: 72px;
+    height: 72px;
+  }
+  .community-world > .screen-title::before {
+    font-size: 9px;
+  }
+}
+
+/* New Kit Gaw — Stage 33: town / street atmosphere.
+   Keep the layer faint. Cards and information stay visually dominant;
+   the town should be noticed after a moment, not before the content. */
+
+:root {
+  --town-blue-line: rgba(47, 109, 178, .045);
+  --town-warm-line: rgba(255, 138, 76, .042);
+  --town-ink-line: rgba(48, 37, 31, .026);
+  --town-trace: rgba(255, 138, 76, .075);
+}
+
+/* A very light street-map layer lives only in whitespace.
+   Opaque cards naturally cover it, so information remains clean. */
+.app-shell {
+  background-color: var(--color-surface, #fffdf8);
+  background-image:
+    linear-gradient(112deg,
+      transparent 0 27%,
+      var(--town-blue-line) 27.15% 27.45%,
+      transparent 27.6% 100%),
+    linear-gradient(68deg,
+      transparent 0 72%,
+      var(--town-warm-line) 72.12% 72.42%,
+      transparent 72.58% 100%),
+    linear-gradient(90deg,
+      transparent 0 8%,
+      var(--town-ink-line) 8.1% 8.35%,
+      transparent 8.45% 91.5%,
+      var(--town-ink-line) 91.65% 91.9%,
+      transparent 92% 100%),
+    radial-gradient(circle at 91% 18%, var(--town-trace) 0 1.6px, transparent 1.9px),
+    radial-gradient(circle at 87% 23%, var(--town-trace) 0 1.3px, transparent 1.6px);
+  background-size:
+    100% 620px,
+    100% 760px,
+    100% 100%,
+    118px 260px,
+    118px 260px;
+  background-position:
+    center 40px,
+    center 220px,
+    center top,
+    right 34px top 120px,
+    right 34px top 120px;
+  background-repeat:
+    repeat-y,
+    repeat-y,
+    no-repeat,
+    repeat-y,
+    repeat-y;
+}
+
+/* Soft edge shadows imply blocks/buildings without drawing literal scenery. */
+.app-shell {
+  box-shadow:
+    inset 7px 0 0 rgba(48, 37, 31, .012),
+    inset -7px 0 0 rgba(48, 37, 31, .012);
+}
+
+/* Back headers act like tiny street corners. */
+.back-header {
+  position: relative;
+}
+.back-header::after {
+  content: "";
+  position: absolute;
+  right: 3px;
+  bottom: -1px;
+  width: 34px;
+  height: 7px;
+  border-top: 1px solid rgba(47, 109, 178, .13);
+  border-right: 1px solid rgba(47, 109, 178, .13);
+  border-radius: 0 5px 0 0;
+  pointer-events: none;
+}
+
+/* Community pages get a faint district block at the edge.
+   This sits behind content and inherits the Stage 32 category accent. */
+.community-world {
+  background-image:
+    linear-gradient(90deg,
+      transparent 0 93%,
+      color-mix(in srgb, var(--community-accent, #d7b992) 5%, transparent) 93% 100%);
+  background-repeat: no-repeat;
+}
+
+/* A tiny route mark near the community sign. It is deliberately not another Click. */
+.community-world > .screen-title {
+  position: relative;
+}
+.community-world > .screen-title::after {
+  opacity: .94;
+}
+.community-world > .body-copy::after {
+  content: "·  ·  ·";
+  display: block;
+  width: fit-content;
+  margin: 7px 3px 0 auto;
+  color: color-mix(in srgb, var(--community-accent, #d7b992) 32%, transparent);
+  font-size: 9px;
+  letter-spacing: 4px;
+  pointer-events: none;
+}
+
+/* Footprints already use literal paws in Stage 29.
+   Here we only soften the surrounding route so the dedicated scene remains special. */
+.screen:has(.footprint-item) {
+  background-image:
+    linear-gradient(90deg,
+      transparent 0 20px,
+      rgba(255, 138, 76, .035) 20px 21px,
+      transparent 21px 100%);
+  background-repeat: no-repeat;
+}
+
+/* On narrow iPhones, reduce the map layer further so gutters do not become busy. */
+@media (max-width: 375px) {
+  :root {
+    --town-blue-line: rgba(47, 109, 178, .034);
+    --town-warm-line: rgba(255, 138, 76, .032);
+    --town-ink-line: rgba(48, 37, 31, .020);
+    --town-trace: rgba(255, 138, 76, .058);
+  }
+
+  .app-shell {
+    background-size:
+      100% 660px,
+      100% 800px,
+      100% 100%,
+      126px 280px,
+      126px 280px;
+  }
+
+  .back-header::after {
+    width: 28px;
+    opacity: .8;
+  }
+}
+
+/* New Kit Gaw Stage 35 real-device circulation test.
+   Hidden unless ?walktest=1 is present. This is a test harness, not product UI. */
+
+.walktest-panel {
+  position: fixed;
+  z-index: 50;
+  left: 50%;
+  bottom: max(10px, env(safe-area-inset-bottom));
+  width: min(calc(100% - 20px), 410px);
+  padding: 10px 12px 11px;
+  border: 1px solid rgba(80, 62, 51, .18);
+  border-radius: 12px;
+  background: rgba(255, 250, 244, .96);
+  box-shadow: 0 8px 28px rgba(70, 50, 38, .14);
+  color: #4d3a31;
+  transform: translateX(-50%);
+  backdrop-filter: blur(9px);
+  -webkit-backdrop-filter: blur(9px);
+}
+
+.walktest-panel__top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.walktest-panel__badge {
+  flex: 0 0 auto;
+  padding: 3px 7px;
+  border-radius: 999px;
+  background: #ffe4cf;
+  color: #9a542f;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .06em;
+}
+
+.walktest-panel__progress {
+  flex: 1;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #eadfd6;
+}
+
+.walktest-panel__bar {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #ff8a4c;
+  transition: width .18s ease;
+}
+
+.walktest-panel__task {
+  margin: 7px 0 0;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.walktest-panel__meta {
+  margin: 4px 0 0;
+  color: #826f64;
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+.walktest-panel__actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 7px;
+}
+
+.walktest-panel button {
+  min-height: 30px;
+  padding: 3px 0;
+  border: 0;
+  background: transparent;
+  color: #2f6db2;
+  font: inherit;
+  font-size: 10px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.walktest-panel.is-complete {
+  border-color: rgba(76, 145, 104, .34);
+  background: rgba(246, 255, 248, .97);
+}
+
+.walktest-panel.is-complete .walktest-panel__badge {
+  background: #dff3e6;
+  color: #356b48;
+}
+
+.walktest-panel.is-complete .walktest-panel__bar {
+  background: #4f9b68;
+}
+
+/* Keep the harness from covering the last product control on small phones. */
+body:has(.walktest-panel) .app-shell {
+  padding-bottom: calc(max(30px, env(safe-area-inset-bottom)) + 118px);
+}
+
+@media (max-width: 375px) {
+  .walktest-panel {
+    width: calc(100% - 14px);
+    padding: 9px 10px 10px;
+  }
+  .walktest-panel__task { font-size: 11px; }
+}
+
+/* New Kit Gaw — Stage 36: Click excess audit.
+   The mascot remains a resident, not wallpaper. This layer prunes placements that became too dense
+   after the pilot stages while preserving all navigation and test functionality. */
+
+/* HOME returns to the Stage 27 baseline of three main encounters:
+   move -> sniff -> rest.
+   The two community-card pilot mascots are disabled until dedicated movie/food assets exist. */
+.screen:has(.app-title) .home-community-card:nth-child(1),
+.screen:has(.app-title) .home-community-card:nth-child(2) {
+  min-height: 64px;
+  padding: 10px 34px 10px 62px;
+}
+.screen:has(.app-title) .home-community-card:nth-child(1) .home-community-description::after,
+.screen:has(.app-title) .home-community-card:nth-child(2) .home-community-description::after {
+  content: none;
+}
+
+/* Backstage controls keep working, but Click no longer appears inside the validation panel.
+   Testing UI should not count as product-world mascot density. */
+.screen:has(.app-title) .viewer-switch {
+  min-height: auto;
+  padding: 12px;
+}
+.screen:has(.app-title) .viewer-switch::after {
+  content: none;
+}
+
+/* PROFILE had two nearby mascot beats. Keep only the community-peek moment.
+   The biography area now belongs entirely to the person. */
+.screen:has(.profile-head) .profile-head {
+  margin-bottom: 0;
+}
+.screen:has(.profile-head) .profile-head::after {
+  content: none;
+}
+
+/* Existing strong semantic placements remain untouched:
+   - HOME move / footprints sniff / lower rest
+   - Footprints sniff
+   - Community detail peek
+   - Topic empty-state wait
+   - Statement reading-end rest
+   - Profile community peek */
+
+@media (max-width: 375px) {
+  .screen:has(.app-title) .home-community-card:nth-child(1),
+  .screen:has(.app-title) .home-community-card:nth-child(2) {
+    min-height: 64px;
+    padding: 10px 34px 10px 62px;
+  }
+
+  .screen:has(.app-title) .viewer-switch {
+    padding: 12px;
+  }
+
+  .screen:has(.profile-head) .profile-head {
+    margin-bottom: 0;
+  }
+}
+
+/* New Kit Gaw Stage 37: brand unification.
+   One visual grammar across HOME, profiles, communities, topics, statements and footprints.
+   This layer changes presentation only. Navigation, tap targets and Click placement remain intact. */
+
+:root {
+  --gaw-cream: #fff6ec;
+  --gaw-paper: #ffffff;
+  --gaw-paper-warm: #fffaf4;
+  --gaw-ink: #30251f;
+  --gaw-muted: #7f6d62;
+  --gaw-blue: #2f6db2;
+  --gaw-blue-soft: #eaf3ff;
+  --gaw-orange: #ff8a4c;
+  --gaw-yellow: #ffd272;
+  --gaw-mint: #bfead6;
+  --gaw-peach: #ffd9c7;
+  --gaw-sky: #d7e8ff;
+  --gaw-line: #eadfce;
+  --gaw-line-strong: #d7b992;
+  --gaw-radius-card: 12px;
+  --gaw-radius-control: 9px;
+  --gaw-shadow: 0 4px 14px rgba(83, 61, 44, .075);
+  --gaw-shadow-light: 0 2px 8px rgba(83, 61, 44, .055);
+
+  --color-bg: var(--gaw-cream);
+  --color-surface: var(--gaw-paper);
+  --color-surface-soft: #fff4e5;
+  --color-primary: var(--gaw-orange);
+  --color-primary-dark: #5a3828;
+  --color-text: var(--gaw-ink);
+  --color-text-soft: var(--gaw-muted);
+  --color-border: var(--gaw-line);
+  --color-border-strong: var(--gaw-line-strong);
+  --radius: var(--gaw-radius-card);
+  --shadow-soft: var(--gaw-shadow);
+}
+
+html,
+body {
+  background: var(--gaw-cream);
+  color: var(--gaw-ink);
+}
+
+body {
+  letter-spacing: .005em;
+}
+
+.app-shell {
+  background: var(--gaw-paper-warm);
+  border-left: 1px solid rgba(215, 185, 146, .22);
+  border-right: 1px solid rgba(215, 185, 146, .22);
+}
+
+/* Typography: editorial, compact and consistent. */
+.app-title {
+  color: var(--gaw-ink);
+  font-size: 27px;
+  font-weight: 820;
+  letter-spacing: -.025em;
+}
+
+.screen-title {
+  color: var(--gaw-ink);
+  font-size: 24px;
+  font-weight: 780;
+  letter-spacing: -.018em;
+}
+
+.section-title {
+  color: var(--gaw-ink);
+  font-size: 17px;
+  font-weight: 760;
+  letter-spacing: .005em;
+}
+
+.subheading {
+  color: #5f4c42;
+  font-size: 14px;
+  font-weight: 760;
+  letter-spacing: .02em;
+}
+
+.body-copy,
+.statement-full {
+  color: #44362f;
+}
+
+.meta,
+.count,
+.item-description,
+.excerpt,
+.profile-topic-excerpt {
+  color: var(--gaw-muted);
+}
+
+/* Blue always means navigation or action. */
+.back-button,
+.text-link,
+.plain-link,
+.detail-link,
+.self-card .chevron,
+.footprint-item .chevron,
+.person-mini__hint,
+.read-hint {
+  color: var(--gaw-blue);
+}
+
+.back-header {
+  border-bottom-color: var(--gaw-line);
+}
+
+.back-button,
+.text-link,
+.plain-link,
+.detail-link {
+  text-underline-offset: 3px;
+}
+
+/* Shared paper-card language. */
+.card,
+.list-item,
+.topic-card,
+.statement-card,
+.profile-topic-card,
+.profile-statement-card,
+.home-community-card,
+.detail-link,
+.context-banner,
+.empty-state {
+  border-color: var(--gaw-line);
+  border-radius: var(--gaw-radius-card);
+}
+
+.card,
+.list-item,
+.topic-card,
+.statement-card,
+.profile-topic-card,
+.home-community-card,
+.detail-link {
+  background: var(--gaw-paper);
+  box-shadow: var(--gaw-shadow-light);
+}
+
+.self-card {
+  border-left: 4px solid var(--gaw-blue);
+  box-shadow: var(--gaw-shadow);
+}
+
+/* Person identity stays distinct from Click and from community signs. */
+.avatar {
+  border-color: #e7c6a7;
+  background: #fff0dc;
+  color: #7d4427;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .6);
+}
+
+.person-mini {
+  border-top-color: var(--gaw-line);
+  background: #fff8ef;
+}
+
+/* Community cards keep category pictograms and one common street-sign shape. */
+.home-community-list {
+  gap: 8px;
+}
+
+.home-community-card {
+  min-height: 64px;
+  border-radius: var(--gaw-radius-card);
+  box-shadow: var(--gaw-shadow-light);
+}
+
+.home-community-card::before {
+  box-shadow: inset 0 0 0 1px rgba(90, 56, 40, .035);
+}
+
+.home-community-card::after {
+  color: #90705b;
+}
+
+.home-community-name,
+.item-title,
+.profile-topic-title {
+  color: var(--gaw-ink);
+}
+
+/* Profile activity uses the brand pair consistently. */
+.profile-topic-card {
+  border-left: 3px solid var(--gaw-blue);
+}
+
+.profile-statement-card {
+  border-left: 3px solid var(--gaw-orange);
+  background: #fff9f2;
+  box-shadow: none;
+}
+
+.profile-statement-topic {
+  color: #a95b33;
+}
+
+/* Tags and search controls share the same small-control geometry. */
+.search-field,
+.viewer-select,
+.category-button,
+.status-label {
+  border-color: var(--gaw-line);
+  border-radius: var(--gaw-radius-control);
+}
+
+.search-field,
+.viewer-select {
+  background: #fffdf9;
+}
+
+.search-field:focus,
+.viewer-select:focus {
+  border-color: var(--gaw-blue);
+  outline: 2px solid rgba(47, 109, 178, .14);
+  outline-offset: 1px;
+}
+
+.category-button {
+  border-radius: 999px;
+  background: #fff8ef;
+  color: #654d40;
+}
+
+.category-button.is-active {
+  border-color: var(--gaw-blue);
+  background: var(--gaw-blue);
+  color: #fff;
+}
+
+.status-label {
+  border-radius: 999px;
+  border-color: #e5c47e;
+  background: #fff1c6;
+  color: #75531f;
+}
+
+.context-banner {
+  border-color: #edd4b4;
+  background: #fff4df;
+  box-shadow: none;
+}
+
+.empty-state {
+  border-style: dashed;
+  border-color: #dfc7aa;
+  background: rgba(255, 255, 255, .58);
+}
+
+/* Reading screens stay calmer than discovery screens. */
+.topic-card,
+.statement-card {
+  overflow: hidden;
+}
+
+.statement-full {
+  border-color: var(--gaw-line);
+  font-size: 17px;
+  line-height: 1.82;
+}
+
+.detail-links {
+  border-top-color: var(--gaw-line);
+}
+
+/* Footprints retain orange as trace language, but actions stay blue. */
+.footprint-item {
+  border-radius: var(--gaw-radius-card);
+}
+
+/* Testing UI is intentionally backstage. */
+.viewer-switch {
+  border-color: #e9c88e;
+  background: rgba(255, 247, 228, .74);
+  color: var(--gaw-muted);
+}
+
+/* Focus visibility for keyboard and external-keyboard use on iPhone/iPad. */
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--gaw-blue);
+  outline-offset: 2px;
+}
+
+/* Touch feedback uses warmth, not a new color system. */
+.home-community-card:active,
+.list-item:active,
+.topic-main:active,
+.statement-main:active,
+.profile-topic-card:active,
+.profile-statement-card:active,
+.detail-link:active,
+.person-mini:active {
+  background: #fff5e8;
+}
+
+@media (hover: hover) {
+  .home-community-card:hover,
+  .list-item:hover,
+  .profile-topic-card:hover,
+  .detail-link:hover {
+    background: #fffdf9;
+    box-shadow: var(--gaw-shadow);
+  }
+
+  .text-link:hover,
+  .plain-link:hover,
+  .detail-link:hover,
+  .back-button:hover {
+    color: #1f5d9f;
+  }
+}
+
+@media (max-width: 375px) {
+  .app-shell {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .app-title {
+    font-size: 25px;
+  }
+
+  .screen-title {
+    font-size: 22px;
+  }
+
+  .section-title {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-community-card,
+  .toast {
+    transition: none;
+  }
+}
+
+/* New Kit Gaw — Stage 38: Demo v1 production presentation.
+   Keep the demo clean by default while preserving backstage controls behind ?debug=1. */
+
+/* The viewer switch remains in the DOM for testing, but is not part of the public Demo v1 surface. */
+.viewer-switch {
+  display: none;
+}
+
+html[data-demo-debug="true"] .viewer-switch {
+  display: block;
+}
+
+/* Final guardrails for the public demo surface. */
+.app-shell,
+.screen {
+  max-width: 100%;
+}
+
+img,
+svg,
+canvas {
+  max-width: 100%;
+}
+
+/* Decorative Click layers must never become accidental interaction targets. */
+.app-title::before,
+.app-title::after,
+.screen-title::after,
+.section-title::after,
+.empty-state::after,
+.detail-links::before,
+.detail-links::after {
+  pointer-events: none;
+}
+
+/* Demo v1 is intentionally a calm reading/discovery interface. */
+@media (max-width: 375px) {
+  .app-shell {
+    width: 100%;
+  }
+}
+
+/* New Kit Gaw — Stage 39: first real-device review pass.
+   Based on iPhone screenshots after Demo v1 completion.
+   Goal: make section boundaries obvious, turn profile navigation into a visible control,
+   and use Click to give meaning to whitespace without stealing content width. */
+
+/* ===== COMMUNITY DETAIL =====
+   The first iPhone review showed a lonely title/description gap and a weak Topic heading.
+   Keep the full title width, but let Click inhabit the reserved vertical space. */
+.community-world > .screen-title {
+  position: relative;
+  min-height: 118px;
+  margin-bottom: 0;
+  padding-right: 0;
+  padding-bottom: 72px;
+}
+
+.community-world > .screen-title::after {
+  content: "";
+  position: absolute;
+  right: 6px;
+  bottom: 0;
+  width: 92px;
+  height: 78px;
+  margin: 0;
+  background: url("assets/gaw-rest.webp") center bottom / contain no-repeat;
+  opacity: .96;
+  pointer-events: none;
+}
+
+.community-world > .body-copy {
+  margin-top: 4px;
+}
+
+/* Major section entrances must not read like another paragraph.
+   Warm band = information hierarchy; blue stays reserved for navigation/actions. */
+.community-world > .section-title {
+  margin-top: 26px;
+  margin-bottom: 12px;
+  padding: 10px 13px 9px;
+  border-left: 4px solid var(--gaw-orange, #ff8a4c);
+  border-radius: 9px;
+  background: #fff1d7;
+  color: var(--gaw-ink, #30251f);
+  font-size: 20px;
+  font-weight: 820;
+  line-height: 1.35;
+  letter-spacing: -.01em;
+}
+
+.community-world > .section-title::before {
+  content: "";
+}
+
+/* ===== PROFILE =====
+   Participation communities need a clear break from biography text. */
+.screen:has(.profile-head) > .section-title {
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.screen:has(.profile-head) > .profile-head + .section-title {
+  position: relative;
+  min-height: 68px;
+  margin-top: 32px;
+  margin-bottom: 10px;
+  padding: 14px 82px 12px 14px;
+  border-left: 4px solid var(--gaw-orange, #ff8a4c);
+  border-radius: 9px;
+  background: #fff1d7;
+  color: var(--gaw-ink, #30251f);
+  font-size: 20px;
+  font-weight: 820;
+  line-height: 1.35;
+}
+
+/* Use a known clean standalone Click asset here.
+   Person avatar remains person identity; Click only occupies the heading edge. */
+.screen:has(.profile-head) > .profile-head + .section-title::after {
+  content: "";
+  position: absolute;
+  right: 8px;
+  bottom: 2px;
+  width: 64px;
+  height: 58px;
+  background: url("assets/gaw-sniff.webp") center bottom / contain no-repeat;
+  opacity: .94;
+  pointer-events: none;
+}
+
+/* ===== PROFILE NAVIGATION =====
+   The whole person row remains the tap target, but the hint now visibly reads as a button. */
+.person-mini__hint {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  margin-left: auto;
+  padding: 7px 11px;
+  border: 1px solid var(--gaw-blue, #2f6db2);
+  border-radius: 999px;
+  background: var(--gaw-blue, #2f6db2);
+  color: #fff !important;
+  font-size: 12px;
+  font-weight: 780;
+  line-height: 1.2;
+  white-space: nowrap;
+  box-shadow: 0 2px 7px rgba(47, 109, 178, .14);
+}
+
+.person-mini:active .person-mini__hint {
+  transform: translateY(1px);
+}
+
+@media (max-width: 375px) {
+  .community-world > .screen-title {
+    min-height: 110px;
+    padding-bottom: 66px;
+  }
+
+  .community-world > .screen-title::after {
+    right: 2px;
+    width: 84px;
+    height: 72px;
+  }
+
+  .community-world > .section-title,
+  .screen:has(.profile-head) > .profile-head + .section-title {
+    font-size: 18px;
+  }
+
+  .screen:has(.profile-head) > .profile-head + .section-title {
+    min-height: 64px;
+    padding-right: 74px;
+  }
+
+  .screen:has(.profile-head) > .profile-head + .section-title::after {
+    width: 58px;
+    height: 52px;
+  }
+
+  .person-mini {
+    gap: 8px;
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .person-mini__hint {
+    min-height: 34px;
+    padding: 6px 9px;
+    font-size: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .person-mini:active .person-mini__hint {
+    transform: none;
+  }
+}
+
+/* New Kit Gaw — Stage 40: real-device surface palette pass.
+   Gemini + Copilot review converged on the same diagnosis:
+   warm direction is right, but the current cream-on-cream stack lacks luminance separation.
+   This layer creates an explicit ground -> page -> card hierarchy and gives major section entrances
+   a blue structural cue instead of another warm band. Presentation only; no navigation changes. */
+
+:root {
+  --gaw-ground: #f4f1eb;
+  --gaw-page: #fffefc;
+  --gaw-section: #f7f5f2;
+  --gaw-card: #ffffff;
+  --gaw-line: #e5e2dd;
+  --gaw-blue-soft: #eaf3ff;
+
+  --color-bg: var(--gaw-ground);
+  --color-surface: var(--gaw-card);
+  --color-surface-soft: var(--gaw-section);
+  --color-border: var(--gaw-line);
+  --color-border-strong: #d7d1c8;
+  --shadow-soft: 0 1px 5px rgba(48, 37, 31, .045);
+}
+
+/* Layer 1: the town ground. */
+html,
+body {
+  background: var(--gaw-ground);
+}
+
+/* Layer 2: the magazine/page surface.
+   A narrow ground edge remains visible even on iPhone so the page no longer feels like one beige sheet. */
+.app-shell {
+  width: min(calc(100% - 12px), 430px);
+  min-height: calc(100dvh - 12px);
+  margin: 6px auto;
+  background: var(--gaw-page);
+  border: 1px solid rgba(229, 226, 221, .95);
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(48, 37, 31, .035);
+}
+
+/* Layer 3: information cards. White becomes a deliberate information island. */
+.card,
+.self-card,
+.list-item,
+.topic-card,
+.statement-card,
+.profile-topic-card,
+.home-community-card,
+.detail-link,
+.footprint-item {
+  border-color: var(--gaw-line);
+  background: var(--gaw-card);
+  box-shadow: 0 1px 5px rgba(48, 37, 31, .04);
+}
+
+/* Secondary paper surfaces are slightly darker than the main page, not yellower. */
+.person-mini,
+.profile-statement-card,
+.context-banner,
+.empty-state,
+.search-field,
+.viewer-select {
+  border-color: var(--gaw-line);
+  background: var(--gaw-section);
+}
+
+/* Keep warm color for trace/temperature. Do not use it to define every structural band. */
+.status-label {
+  border-color: #e4cf9e;
+  background: #fff3cf;
+}
+
+/* Community hero: remove the empty beige parking lot seen in the iPhone review.
+   Use a known-visible sniff pose and a smaller vertical reserve. */
+.community-world > .screen-title {
+  min-height: 92px;
+  padding-bottom: 48px;
+}
+
+.community-world > .screen-title::after {
+  right: 4px;
+  bottom: -1px;
+  width: 76px;
+  height: 64px;
+  background-image: url("assets/gaw-sniff.webp");
+  background-position: center bottom;
+  background-size: contain;
+  background-repeat: no-repeat;
+  opacity: .94;
+}
+
+/* Strong section entrance for community topics.
+   Blue = structure / route, matching the product's navigation grammar. */
+.community-world > .section-title {
+  margin-top: 28px;
+  margin-bottom: 13px;
+  padding: 10px 13px 10px;
+  border-left: 5px solid var(--gaw-blue, #2f6db2);
+  border-radius: 8px;
+  background: var(--gaw-blue-soft);
+  color: var(--gaw-ink, #30251f);
+  box-shadow: inset 0 0 0 1px rgba(47, 109, 178, .08);
+}
+
+.community-world > .section-title::before {
+  content: "TOPICS";
+  display: block;
+  margin-bottom: 1px;
+  color: var(--gaw-blue, #2f6db2);
+  font-size: 9px;
+  font-weight: 850;
+  line-height: 1.2;
+  letter-spacing: .15em;
+}
+
+/* Profile's first major section uses the same grammar so biography and community list cannot blend together. */
+.screen:has(.profile-head) > .profile-head + .section-title {
+  border-left-color: var(--gaw-blue, #2f6db2);
+  background: var(--gaw-blue-soft);
+  box-shadow: inset 0 0 0 1px rgba(47, 109, 178, .08);
+}
+
+.screen:has(.profile-head) > .profile-head + .section-title::before {
+  content: "COMMUNITIES";
+  display: block;
+  margin-bottom: 1px;
+  color: var(--gaw-blue, #2f6db2);
+  font-size: 9px;
+  font-weight: 850;
+  line-height: 1.2;
+  letter-spacing: .13em;
+}
+
+/* Keep topic/person cards crisp against the near-white page. */
+.topic-card,
+.statement-card,
+.profile-topic-card,
+.list-item,
+.footprint-item {
+  border-color: #e3dfd9;
+}
+
+/* The older yellow-tinted page gradients are intentionally neutralized here. */
+.app-shell,
+.screen {
+  background-color: var(--gaw-page);
+}
+
+@media (max-width: 375px) {
+  .app-shell {
+    width: calc(100% - 10px);
+    margin: 5px auto;
+    min-height: calc(100dvh - 10px);
+    border-radius: 8px;
+  }
+
+  .community-world > .screen-title {
+    min-height: 86px;
+    padding-bottom: 44px;
+  }
+
+  .community-world > .screen-title::after {
+    width: 70px;
+    height: 58px;
+  }
+
+  .community-world > .section-title {
+    padding-top: 9px;
+    padding-bottom: 9px;
+  }
+}
+
+#app {padding:1rem;box-sizing:border-box;min-width:0;overflow-wrap:anywhere}
+#app section,#app nav,#app form,#app label {display:grid;gap:.55rem;min-width:0}
+#app nav {grid-template-columns:repeat(auto-fit,minmax(6rem,1fr));margin-block:.9rem}
+#app input,#app select,#app button,#app img {max-width:100%;box-sizing:border-box}
+#app pre {white-space:pre-wrap}
+#app button {min-height:42px}
+#app aside,#app details,#app form,#app form label,#app form input {min-width:0;width:100%}
+#app form,#app label {grid-template-columns:minmax(0,1fr)}
+.screen textarea { display:block; width:min(100%,32rem); box-sizing:border-box; min-height:4rem; }
+.screen p,.screen .card {overflow-wrap:anywhere}
+
+/* UX-CANDIDATE, provisional presentation only; safety panel stays under existing rules. */
+#app[data-ux-view] {max-width:640px;margin:0 auto;padding:16px 16px 28px;}
+#app[data-ux-view] > .app-title {font-size:20px;margin:0 0 12px;color:#192c46;letter-spacing:.02em;}
+#app[data-ux-view] > .kg-nav {grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:0 0 18px;}
+#app[data-ux-view] > .kg-nav button {border:1px solid #d9e1ea;border-radius:10px;background:white;color:#243b56;padding:8px;min-height:44px;font-size:13px;white-space:normal;}
+#app[data-ux-view] > .kg-nav button[aria-current=page] {background:#244e7a;color:white;border-color:#244e7a;}
+#app .kg-screen {display:grid;gap:10px;min-width:0;}
+#app .kg-location {font-size:12px;color:#526578;margin:0;}
+#app .kg-screen .screen-title {font-size:25px;line-height:1.35;color:#192c46;margin:2px 0 8px;}
+#app .kg-screen h3 {font-size:15px;line-height:1.5;color:#243b56;margin:16px 0 0;}
+#app .kg-screen button.card,#app .kg-screen button.text-link {width:100%;text-align:left;min-height:46px;padding:12px 14px;border:1px solid #d5e0ea;background:#fff;color:#203b5c;border-radius:12px;white-space:normal;overflow-wrap:anywhere;box-shadow:none;}
+#app .kg-screen .kg-community[data-kind=music] {border-left:5px solid #6155a0;}
+#app .kg-screen .kg-community[data-kind=town] {border-left:5px solid #37826e;}
+#app .kg-screen .kg-category {display:block;width:fit-content;max-width:100%;font-size:12px;color:#344256;background:#edf1f5;padding:3px 9px;border-radius:5px;}
+#app .kg-screen .kg-category[data-kind=music] {background:#ebe6fa;color:#4a397c;}
+#app .kg-screen .kg-category[data-kind=town] {background:#e4f3ec;color:#23624f;}
+#app .kg-screen .kg-intro {color:#192c46;font-size:20px;font-weight:700;line-height:1.5;margin:0;}
+#app .kg-screen .kg-explainer,#app .kg-screen .kg-description {font-size:14px;color:#40536a;line-height:1.7;margin:0 0 4px;}
+#app .kg-screen button.kg-primary {background:#244e7a;color:white;}
+#app .kg-screen .kg-foot-title {color:#89552e;}
+#app .kg-screen button.kg-foot-link,#app .kg-visit-card {background:#fff7ed;border:1px solid #ead8c1;color:#624324;border-radius:12px;padding:12px;}
+#app .kg-visit-name {font-weight:700;margin:0 0 4px;}
+#app .kg-visit-meta,#app .kg-empty {font-size:13px;margin:0;line-height:1.6;}
+#app .kg-profile-bio,#app .kg-statement {padding:16px;background:white;border:1px solid #d9e1ea;border-radius:12px;color:#192c46;line-height:1.8;white-space:pre-wrap;}
+#app[data-ux-view] > aside {margin-top:24px;}
+
+/* A-inspired pilot, not the adopted fifth-studio design. Only presentation. */
+#app[data-ux-view]{--ink:#122039;--paper:#fff;--blue:#1747d1;--rule:#dbe2ef;max-width:640px;background:var(--paper);color:var(--ink);padding:18px 18px 30px;border-radius:0;box-shadow:none;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif;}
+body:has(#app[data-ux-view]){background:#edf1f6;}
+#app[data-ux-view]>.app-title{font-size:23px;font-weight:850;letter-spacing:-.05em;color:var(--ink);margin-bottom:13px;}
+#app[data-ux-view]>.app-title::before{content:"";display:inline-block;width:12px;height:12px;background:var(--blue);border-radius:2px 7px 2px 7px;margin-right:8px;transform:rotate(-12deg);}
+#app[data-ux-view]>.kg-nav{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:0 0 15px;padding:0 0 10px;border-bottom:1px solid var(--rule);}
+#app[data-ux-view]>.kg-nav>button{padding:7px 2px;min-height:48px;border:0;border-radius:6px;font-size:12px;font-weight:650;color:#34425c;background:#f5f7fb;line-height:1.3;}
+#app[data-ux-view]>.kg-nav>button[aria-current=page]{background:var(--blue);color:white;}
+#app[data-ux-view]>.kg-nav>.kg-tools{grid-column:1/-1;display:flex;justify-content:flex-end;gap:6px;flex-wrap:wrap;}
+#app[data-ux-view]>.kg-nav>.kg-tools button{min-height:44px;background:white;border:0;color:#53637b;font-size:12px;padding:4px 10px;}
+#app .kg-screen{gap:9px;}
+#app .kg-screen .screen-title{font-size:24px;font-weight:820;letter-spacing:-.035em;color:var(--ink);margin:3px 0 4px;}
+#app .kg-location{letter-spacing:.045em;color:#62708a;font-size:11px;}
+#app .kg-hero{position:relative;overflow:hidden;background:#eaf0ff;border-radius:8px;padding:18px 16px;display:grid;gap:9px;isolation:isolate;}
+#app .kg-hero::after{content:"";position:absolute;right:-78px;top:-70px;width:170px;height:170px;border:25px solid #cddaff;border-radius:50%;z-index:-1;}
+#app .kg-hero .kg-intro{font-size:26px;font-weight:850;letter-spacing:-.045em;line-height:1.4;max-width:92%;}
+#app .kg-kicker,#app .kg-byline{color:#2451b9;font-size:11px;font-weight:750;letter-spacing:.10em;margin:0;}
+#app .kg-hero .kg-explainer{color:#33435f;font-size:13px;line-height:1.7;}
+#app .kg-screen button.kg-primary{background:var(--blue);color:#fff;border:0;text-align:center;font-weight:750;min-height:48px;}
+#app .kg-screen h3{color:var(--ink);font-size:16px;font-weight:780;margin-top:12px;}
+#app .kg-screen button.card,#app .kg-screen button.text-link{border-radius:6px;border-color:var(--rule);color:var(--ink);font-size:14px;box-shadow:none;}
+#app .kg-screen button.kg-foot-link{border:1px solid #d9c4a6;background:#fff9ed;color:#644321;font-weight:700;}
+#app .kg-screen .kg-foot-title{color:#654326;}
+#app .kg-visit-card{display:grid;gap:8px;background:#fffaf2;border:1px solid #e5d8bf;border-radius:8px;padding:14px;}
+#app .kg-visit-name{font-size:17px;color:#3f3020;}
+#app .kg-person-actions{display:grid;}
+#app .kg-safety-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;}
+#app .kg-safety-actions button.text-link{padding:6px 3px;text-align:center;min-height:44px;font-size:12px;}
+#app .kg-community-card,#app .kg-reading-card,#app .kg-article{display:grid;gap:7px;background:#fff;border:1px solid var(--rule);border-radius:8px;padding:13px;min-width:0;}
+#app .kg-community-card button.kg-community,#app .kg-reading-card button.kg-post{border:0;background:transparent;padding:4px 0;text-align:left;min-height:44px;font-weight:750;}
+#app .kg-community-card button.kg-community{font-size:19px;}
+#app .kg-reading-card button.kg-post{font-weight:550;line-height:1.7;}
+#app .kg-article .kg-statement{border:0;padding:8px 0;font-size:17px;margin:0;}
+#app .kg-screen .kg-category{border-radius:3px;font-weight:650;}
+#app .kg-screen form input,#app .kg-screen form select,#app .kg-screen textarea{border:1px solid var(--rule);background:#f8faff;border-radius:6px;padding:9px;min-height:44px;font-size:16px;color:var(--ink);}
+#app .kg-screen form button{background:#fff;border:1px solid var(--blue);color:var(--blue);border-radius:6px;font-weight:700;}
+#app[data-ux-view] > aside{border-top:1px solid var(--rule);padding-top:14px;}
+@media(max-width:350px){#app[data-ux-view]{padding-inline:12px;}#app .kg-hero .kg-intro{font-size:23px;}}
+
+#app .kg-screen button.text-link.kg-primary{background:var(--blue);color:white;text-align:center;border-color:var(--blue);}
+
+/* HOME editorial v0.3 candidate. Scoped to HOME; no new feature or data source. */
+#app[data-ux-view=home]{--ed-blue:#092a74;--ed-paper:#fbfaf7;--ed-ink:#111;position:relative;padding:12px 0 calc(100px + env(safe-area-inset-bottom));background:var(--ed-paper);color:var(--ed-ink);}
+#app[data-ux-view=home]>.app-title{font-size:12px;letter-spacing:.05em;margin:0 16px 4px;color:var(--ed-blue);}
+#app[data-ux-view=home]>.app-title::before,#app[data-ux-view=home]>.app-title::after{display:none;}
+#app[data-ux-view=home]>.kg-tools{display:flex;justify-content:flex-end;gap:4px;padding:12px 12px 4px;flex-wrap:wrap;}
+#app[data-ux-view=home]>.kg-tools button{width:auto;min-height:44px;font-size:12px;padding:4px 10px;border:0;background:transparent;color:var(--ed-ink);}
+#app[data-ux-view=home]>.kg-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,430px);z-index:20;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:0;padding:5px 0 calc(5px + env(safe-area-inset-bottom));border:0;border-top:1px solid #111;background:var(--ed-paper);}
+#app[data-ux-view=home]>.kg-nav>button{border:0;border-radius:0;background:transparent;color:#111;font-size:10px;min-height:58px;text-align:center;padding:4px;}
+#app[data-ux-view=home]>.kg-nav>button::before{display:block;margin:0 auto 4px;width:18px;height:18px;content:"";border:1.5px solid currentColor;}
+#app[data-ux-view=home]>.kg-nav>button:nth-child(1)::before{transform:rotate(45deg);width:13px;height:13px;margin-block:3px 7px;}
+#app[data-ux-view=home]>.kg-nav>button:nth-child(2)::before{border-radius:50%;}
+#app[data-ux-view=home]>.kg-nav>button:nth-child(3)::before{border-radius:50% 50% 40% 40%;width:12px;transform:rotate(-25deg);}
+#app[data-ux-view=home]>.kg-nav>button:nth-child(4)::before{border-radius:50% 50% 0 0;}
+#app[data-ux-view=home]>.kg-nav>button[aria-current=page]{color:var(--ed-blue);background:#e4e9f3;}
+#app[data-ux-view=home] .kg-screen{gap:0;padding:0 16px;}
+#app[data-ux-view=home] .kg-screen .kg-location,#app[data-ux-view=home] .kg-screen .screen-title{font-size:11px;margin:0 0 4px;color:#414141;line-height:1.3;}
+#app[data-ux-view=home] .kg-screen .screen-title{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
+#app[data-ux-view=home] .kg-hero{margin:4px -16px 0;background:var(--ed-blue);border-radius:0;padding:24px 20px 22px;gap:10px;}
+#app[data-ux-view=home] .kg-hero::after{border:0;background:var(--ed-paper);width:170px;height:190px;right:-124px;top:28px;transform:rotate(25deg);}
+#app[data-ux-view=home] .kg-editorial-wordmark{font-family:Didot,'Bodoni 72','Times New Roman',serif;font-size:clamp(52px,14vw,76px);font-weight:500;letter-spacing:-.075em;line-height:.98;color:white;margin:0 0 6px;}
+#app[data-ux-view=home] .kg-hero .kg-intro{font-family:'Hiragino Mincho ProN','Yu Mincho','Noto Serif CJK JP',serif;color:white;font-size:clamp(22px,6vw,29px);letter-spacing:0;font-weight:600;line-height:1.45;max-width:88%;}
+#app[data-ux-view=home] .kg-hero .kg-explainer{color:white;font-size:12px;max-width:87%;margin:0;line-height:1.7;}
+#app[data-ux-view=home] .kg-editorial-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:0 -16px 14px;border-top:1px solid #111;border-left:1px solid #111;}
+#app[data-ux-view=home] .kg-screen button.kg-editorial-tile{position:relative;isolation:isolate;overflow:hidden;border:0;border-right:1px solid #111;border-bottom:1px solid #111;border-radius:0;background:var(--ed-paper);color:#111;min-height:135px;padding:13px 12px 34px;font-family:'Hiragino Mincho ProN','Yu Mincho','Noto Serif CJK JP',serif;font-size:18px;font-weight:700;line-height:1.35;text-align:left;}
+#app[data-ux-view=home] .kg-screen button.kg-editorial-tile::before{display:block;font:700 10px/1.4 system-ui,sans-serif;letter-spacing:.12em;margin-bottom:9px;}
+#app[data-ux-view=home] .kg-screen button.kg-editorial-tile::after{position:absolute;bottom:9px;left:12px;content:'→';font:24px/1 system-ui,sans-serif;}
+#app[data-ux-view=home] .kg-screen button.kg-editorial-search{background:radial-gradient(circle at 125% 160%,var(--ed-blue) 0 41%,transparent 41.5%),var(--ed-paper);}
+#app[data-ux-view=home] .kg-screen button.kg-editorial-search::before{content:'DISCOVER';}
+#app[data-ux-view=home] .kg-screen button.kg-editorial-foot{background:linear-gradient(135deg,transparent 86%,#fff 86% 92%,transparent 92%),var(--ed-blue);color:white;}
+#app[data-ux-view=home] .kg-screen button.kg-editorial-foot::before{content:'FOOTPRINTS / ' attr(data-count);}
+#app[data-ux-view=home] .kg-screen button.kg-editorial-members{background:radial-gradient(circle at 119% 120%,#fff 0 37%,transparent 37.5%),var(--ed-blue);color:white;}
+#app[data-ux-view=home] .kg-screen button.kg-editorial-members::before{content:'COMMUNITY';}
+#app[data-ux-view=home] .kg-screen button.kg-editorial-self{background:linear-gradient(135deg,transparent 91%,#111 91.2% 92%,transparent 92.2% 96%,#111 96.2% 97%,transparent 97.2%),var(--ed-paper);}
+#app[data-ux-view=home] .kg-screen button.kg-editorial-self::before{content:'MY PAGE';}
+#app[data-ux-view=home] .kg-screen h3{font-size:15px;border-bottom:1px solid #111;padding:8px 0;margin:10px 0 8px;color:#111;}
+#app[data-ux-view=home] .kg-visit-card{background:transparent;border:0;border-bottom:1px solid #aaa;border-radius:0;padding:8px 0;}
+#app[data-ux-view=home] .kg-visit-name{color:#111;}
+#app[data-ux-view=home] .kg-screen button:not(.kg-editorial-tile){border-radius:0;margin:3px 0;}
+#app[data-ux-view=home]>aside{margin:20px 16px 0;width:auto;}
+#app[data-ux-view=home] button:focus-visible{outline:3px solid #db7800;outline-offset:-3px;}
+@media(max-width:350px){#app[data-ux-view=home] .kg-screen button.kg-editorial-tile{font-size:16px;min-height:122px;}#app[data-ux-view=home] .kg-hero{padding:20px 16px;}}
+
+body{padding-top:0!important}.model-strip{position:relative;z-index:100;background:#18273f;color:white;padding:9px 12px;font:12px/1.45 system-ui;display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:space-between}.model-strip select,.model-strip button{width:auto!important;min-height:32px!important;margin:0!important;background:white!important;color:#18273f!important;padding:4px 8px!important;border:1px solid #bec8d6!important;border-radius:4px!important;font-size:12px!important}.model-note{font-size:11px;opacity:.85}.model-strip strong{letter-spacing:.05em}
+/* M0.4 isolated editorial skin: existing routes and actions unchanged. */
+#app[data-ux-view]:not([data-ux-view=safety]){--ed-blue:#092a74;--ed-paper:#fbfaf7;--ed-ink:#111;--blue:#092a74;--ink:#111;--rule:#b8bdc7;background:var(--ed-paper);color:var(--ed-ink);padding:12px 0 calc(100px + env(safe-area-inset-bottom));position:relative;max-width:430px;}
+#app[data-ux-view]:not([data-ux-view=safety])>.app-title{font:700 12px/1.4 system-ui;letter-spacing:.09em;margin:0 16px 5px;color:var(--ed-blue);}
+#app[data-ux-view]:not([data-ux-view=safety])>.app-title::before,#app[data-ux-view]:not([data-ux-view=safety])>.app-title::after{display:none;}
+#app[data-ux-view]:not([data-ux-view=safety])>.kg-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,430px);z-index:20;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:0;padding:5px 0 calc(5px + env(safe-area-inset-bottom));border:0;border-top:1px solid #111;background:var(--ed-paper);}
+#app[data-ux-view]:not([data-ux-view=safety])>.kg-nav>button{border:0;border-radius:0;background:transparent;color:#111;font-size:10px;min-height:58px;text-align:center;padding:4px;line-height:1.3;}
+#app[data-ux-view]:not([data-ux-view=safety])>.kg-nav>button::before{display:block;margin:0 auto 4px;width:18px;height:18px;content:"";border:1.5px solid currentColor;}
+#app[data-ux-view]:not([data-ux-view=safety])>.kg-nav>button:nth-child(1)::before{transform:rotate(45deg);width:13px;height:13px;margin-block:3px 7px;}
+#app[data-ux-view]:not([data-ux-view=safety])>.kg-nav>button:nth-child(2)::before{border-radius:50%;}
+#app[data-ux-view]:not([data-ux-view=safety])>.kg-nav>button:nth-child(3)::before{border-radius:50% 50% 40% 40%;width:12px;transform:rotate(-25deg);}
+#app[data-ux-view]:not([data-ux-view=safety])>.kg-nav>button:nth-child(4)::before{border-radius:50% 50% 0 0;}
+#app[data-ux-view]:not([data-ux-view=safety])>.kg-nav>button[aria-current=page],#app[data-ux-view]:not([data-ux-view=safety])>.kg-nav>button[data-section-active=true]{color:var(--ed-blue);background:#e4e9f3;}
+#app[data-ux-view]:not([data-ux-view=safety])>.kg-tools{display:flex;justify-content:flex-end;gap:6px;padding:12px 16px 4px;flex-wrap:wrap;border-top:1px solid #aaa;margin-top:18px;}
+#app[data-ux-view]:not([data-ux-view=safety])>.kg-tools button{width:auto;min-height:44px;font-size:12px;padding:4px 10px;border:0;background:transparent;color:#111;margin:0;}
+#app[data-ux-view]:not([data-ux-view=safety])>aside{margin:12px 16px 0;width:auto;}
+#app[data-ux-view]:not([data-ux-view=safety]) button:focus-visible{outline:3px solid #db7800;outline-offset:-3px;}
+#app[data-ux-view]:not([data-ux-view=home]):not([data-ux-view=safety]) .kg-screen{padding:0 16px;gap:12px;}
+#app[data-ux-view]:not([data-ux-view=home]):not([data-ux-view=safety]) .kg-location{color:#4c566d;font-size:11px;margin:0;}
+#app[data-ux-view]:not([data-ux-view=home]):not([data-ux-view=safety]) .screen-title{position:relative;isolation:isolate;overflow:hidden;background:#092a74;color:white;font-family:'Hiragino Mincho ProN','Yu Mincho','Noto Serif CJK JP',serif;font-size:clamp(24px,7vw,31px);line-height:1.35;letter-spacing:0;padding:22px 85px 22px 16px;margin:0 -16px 6px;overflow-wrap:anywhere;}
+#app[data-ux-view]:not([data-ux-view=home]):not([data-ux-view=safety]) .screen-title::after{position:absolute;right:-46px;top:-35px;width:78px;height:150px;content:'';background:var(--ed-paper);transform:rotate(26deg);z-index:-1;}
+#app[data-ux-view]:not([data-ux-view=home]):not([data-ux-view=safety]) .kg-screen h3{font:700 15px/1.5 system-ui;color:#111;border-bottom:1px solid #111;padding:4px 0 8px;margin:8px 0 0;}
+#app[data-ux-view]:not([data-ux-view=home]):not([data-ux-view=safety]) .kg-screen button.card,#app[data-ux-view]:not([data-ux-view=home]):not([data-ux-view=safety]) .kg-screen button.text-link{background:transparent;border:1px solid #afb5c0;border-radius:0;color:#092a74;box-shadow:none;min-height:44px;font-weight:650;}
+#app[data-ux-view]:not([data-ux-view=home]):not([data-ux-view=safety]) .kg-screen button[data-action=open-profile]{background:#092a74;color:white;border-color:#092a74;}
+#app[data-ux-view]:not([data-ux-view=home]):not([data-ux-view=safety]) .kg-screen .kg-reading-card,#app[data-ux-view]:not([data-ux-view=home]):not([data-ux-view=safety]) .kg-screen .kg-community-card,#app[data-ux-view]:not([data-ux-view=home]):not([data-ux-view=safety]) .kg-screen .kg-article{border:0;border-top:1px solid #111;border-bottom:1px solid #b8bdc7;background:transparent;border-radius:0;padding:12px 0;gap:8px;}
+#app[data-ux-view]:not([data-ux-view=home]):not([data-ux-view=safety]) .kg-screen .kg-reading-card button.kg-post,#app[data-ux-view]:not([data-ux-view=home]):not([data-ux-view=safety]) .kg-screen .kg-community-card button.kg-community{border:0;padding:4px 0;color:#111;font-weight:600;}
+#app[data-ux-view]:not([data-ux-view=home]):not([data-ux-view=safety]) .kg-screen .kg-byline{color:#092a74;font-size:12px;letter-spacing:.04em;}
+#app[data-ux-view]:not([data-ux-view=home]):not([data-ux-view=safety]) .kg-screen .kg-statement,#app[data-ux-view]:not([data-ux-view=home]):not([data-ux-view=safety]) .kg-profile-bio{font-size:17px;line-height:1.75;color:#111;overflow-wrap:anywhere;}
+#app[data-ux-view]:not([data-ux-view=home]):not([data-ux-view=safety]) .kg-screen .kg-category{color:#092a74;background:#e6eaf2;border-radius:0;}
+#app[data-ux-view]:not([data-ux-view=home]):not([data-ux-view=safety]) .kg-visit-card{background:transparent;border:0;border-top:1px solid #111;border-radius:0;padding:12px 0;color:#111;}
+#app[data-ux-view]:not([data-ux-view=home]):not([data-ux-view=safety]) .kg-visit-name,#app[data-ux-view]:not([data-ux-view=home]):not([data-ux-view=safety]) .kg-foot-title{color:#111;}
+#app[data-ux-view]:not([data-ux-view=home]):not([data-ux-view=safety]) .kg-screen form input,#app[data-ux-view]:not([data-ux-view=home]):not([data-ux-view=safety]) .kg-screen form select,#app[data-ux-view]:not([data-ux-view=home]):not([data-ux-view=safety]) .kg-screen textarea{border-radius:0;background:white;color:#111;}
+#app[data-ux-view]:not([data-ux-view=home]):not([data-ux-view=safety]) .kg-screen form button{border-radius:0;background:#092a74;color:white;}
+#app[data-ux-view]:not([data-ux-view=home]):not([data-ux-view=safety]) .kg-screen .kg-safety-actions button{font-size:12px;text-align:center;padding:5px 2px;color:#414141;}
+</style><script>(function(){var state='JS起動済み・画面待ち';function show(){var el=document.getElementById('kg-probe-status');if(el)el.textContent=state;}function fail(e){state='エラー: '+String(e&&e.message||e&&e.reason||e||'unknown');show();}window.addEventListener('error',fail);window.addEventListener('unhandledrejection',fail);document.addEventListener('DOMContentLoaded',function(){show();var app=document.getElementById('app');if(app){new MutationObserver(function(){if(state.indexOf('エラー:')!==0&&app.children.length){state='JS起動・描画あり（操作は別検査）';show();}}).observe(app,{childList:true,subtree:true});if(app.children.length){state='JS起動・描画あり（操作は別検査）';show();}}});})();</script></head><body><div id="kg-probe-status" role="status" style="padding:8px 12px;font:14px system-ui;color:#111;background:#fff;border-bottom:1px solid #aaa">JS未起動（配信検査専用・意匠評価対象外）</div><header class="model-strip"><div><strong>MODEL M0.4 / 展示模型</strong><div class="model-note">架空データ・この画面内のみ</div></div><label>役割 <select id="modelActor" onchange="switchActor(this.value)"><option value="A">A ケン</option><option value="B">B マユ</option><option value="C">C レン</option></select></label><button onclick="location.reload()">模型を初期化</button></header><main id="app" class="app-shell" aria-live="polite"></main><div id="toast" class="toast" role="status"></div><script>
+const people={A:{display_name:'ケン',bio:'80年代のロックギターが好き。音や機材の話なら自然に話せる。',membership:['music']},B:{display_name:'マユ',bio:'ロックと喫茶店巡り。まずはゆっくり話題を読みたい。',membership:['music','town']},C:{display_name:'レン',bio:'ギターと街歩き。好きな音の違いを楽しみたい。',membership:['music']}};
+const cats=[{community_id:'music',name:'80年代ロック・ギター',category:'音楽',description:'好きな音や演奏について話す場所。読むだけでも歓迎。'},{community_id:'town',name:'東京の街歩き',category:'地域',description:'お気に入りの街や場所を見つける。'},{community_id:'quiet',name:'ジャズの小部屋',category:'音楽',description:'新しい話題を待っている場所。'}];
+const topics=[{id:'t1',community_id:'music',title:'あのギターの音、どこが好き？'},{id:'t2',community_id:'music',title:'初めて買ったギターの話'},{id:'t3',community_id:'town',title:'好きな街の風景'}];
+let postsData=[{id:'p1',topic_id:'t1',author:'A',body:'ガンズのギターは歪みだけじゃなくて、音の余韻と間が好き。あの一音で景色が変わる。',revision:1},{id:'p2',topic_id:'t1',author:'B',body:'私も余韻が好きです。詳しくないけど、曲の中の空白が気になります。',revision:1},{id:'p3',topic_id:'t2',author:'C',body:'初めてのギターは中古。好きな曲を耳で探した時間が楽しかった。',revision:1},{id:'p4',topic_id:'t3',author:'B',body:'路地の小さな喫茶店を見つけるのが好き。',revision:1}];
+const modelSession=new Map();const sessionStorage={getItem:k=>modelSession.get(k)||null,setItem:(k,v)=>modelSession.set(k,v),removeItem:k=>modelSession.delete(k)};
+let actor='A',visits=[],requests={},postRequests={},hidden={A:[],B:[],C:[]},blocks={A:[],B:[],C:[]},reports=[];
+const modelId=()=>Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
+const visible=p=>p===actor||(!blocks[actor].includes(p)&&!blocks[p]?.includes(actor));
+const memberships=p=>cats.filter(c=>people[p].membership.includes(c.community_id));
+const catInfo=c=>({...c,joined:people[actor].membership.includes(c.community_id)});
+const publicPosts=()=>postsData.filter(p=>visible(p.author));
+function profile(p){return {display_name:people[p].display_name,bio:people[p].bio,memberships:memberships(p),activity:publicPosts().filter(x=>x.author===p)}}
+function summary(){const seen=new Map();for(const v of visits.filter(v=>v.target===actor&&visible(v.viewer)&&!hidden[actor].includes(v.viewer)))seen.set(v.viewer,v);const visitors=[...seen.values()].reverse().map(v=>({viewer_id:v.viewer,display_name:people[v.viewer].display_name,last_visited_at:v.time,common_count:people[actor].membership.filter(x=>people[v.viewer].membership.includes(x)).length}));return {count:visitors.length,visitors,memberships:memberships(actor)}}
+async function modelFetch(path,opts={}){const u=new URL(path,'https://model.invalid');const p=u.pathname,m=opts.method||'GET',b=opts.body?JSON.parse(opts.body):{};const result=(status,data)=>({status,ok:status>=200&&status<300,json:async()=>data});const ok=data=>result(200,data),no=()=>result(403,{state:'REJECTED'}),missing=()=>result(404,{});let a;
+if(p==='/me')return actor?ok({user_id:actor,csrf:'model'}):result(401,{});
+if(p==='/auth/login'){if(!people[b.login]||b.password!=='model')return no();actor=b.login;return ok({})}if(p==='/auth/logout'){actor=null;return ok({})}if(!actor)return no();
+if(p==='/safety')return ok({eligible:true,roles:[],age:'MODEL',status:'MODEL',policy:'MODEL'});
+if(p==='/me/home-summary')return ok(summary());if(p==='/me/profile')return ok(profile(actor));if(p==='/members')return ok(Object.keys(people).filter(x=>x!==actor&&visible(x)));if(p==='/me/activity')return ok(publicPosts().filter(x=>x.author===actor));if(p==='/me/restricted-posts')return ok([]);
+if(p==='/me/memberships'){if(m==='PUT')people[actor].membership=b.ids.filter(x=>cats.some(c=>c.community_id===x));return ok(memberships(actor))}
+if(p==='/catalog/communities'){const q=(u.searchParams.get('q')||'').toLowerCase(),cat=u.searchParams.get('category');return ok(cats.filter(c=>(!cat||c.category===cat)&&(!q||(c.name+c.description+topics.filter(t=>t.community_id===c.community_id).map(t=>t.title).join('')).toLowerCase().includes(q))).map(catInfo))}
+if(a=p.match(/^\/catalog\/communities\/([^/]+)$/)){const c=cats.find(c=>c.community_id===a[1]);return c?ok({...catInfo(c),topics:topics.filter(t=>t.community_id===c.community_id).map(t=>({...t,post_count:publicPosts().filter(p=>p.topic_id===t.id).length}))}):missing()}
+if(a=p.match(/^\/catalog\/topics\/([^/]+)$/)){const t=topics.find(t=>t.id===a[1]);return t?ok({...t,posts:publicPosts().filter(p=>p.topic_id===t.id)}):missing()}
+if(a=p.match(/^\/catalog\/posts\/([^/]+)$/)){const x=publicPosts().find(t=>t.id===a[1]);return x?ok(x):missing()}
+if(a=p.match(/^\/profiles\/([^/]+)\/open$/)){const target=a[1];if(!people[target]||target===actor||!visible(target))return no();const key=actor+':'+b.request_id;if(!requests[key]){requests[key]={state:'SUCCESS',target};visits.push({viewer:actor,target,time:new Date().toLocaleString('ja-JP')});}return ok(requests[key])}
+if(a=p.match(/^\/profiles\/([^/]+)$/)){const target=a[1],req=requests[actor+':'+u.searchParams.get('requestId')];return people[target]&&visible(target)&&req?.target===target?ok(profile(target)):no()}
+if(a=p.match(/^\/me\/visit-requests\/([^/]+)$/))return requests[actor+':'+a[1]]?ok(requests[actor+':'+a[1]]):missing();
+if(a=p.match(/^\/me\/post-requests\/([^/]+)$/))return postRequests[actor+':'+a[1]]?ok({state:'SUCCESS'}):missing();
+if(p==='/me/posts'&&m==='POST'){const t=topics.find(t=>t.id===b.topic_id);if(!t||!people[actor].membership.includes(t.community_id)||!b.body?.trim())return no();if(!postRequests[actor+':'+b.request_id])postsData.push({id:modelId(),topic_id:t.id,author:actor,body:b.body,revision:1});postRequests[actor+':'+b.request_id]=true;return ok({})}
+if(a=p.match(/^\/me\/posts\/([^/]+)$/)){if(postRequests[actor+':'+b.request_id])return ok({});const x=postsData.find(t=>t.id===a[1]&&t.author===actor);if(!x)return no();if(x.revision!==b.version)return result(409,{});if(m==='DELETE')postsData=postsData.filter(t=>t!==x);else if(m==='PATCH'&&b.body?.trim()){x.body=b.body;x.revision++}else return no();postRequests[actor+':'+b.request_id]=true;return ok({})}
+if(a=p.match(/^\/me\/footprints\/([^/]+)\/hidden$/)){hidden[actor].push(a[1]);return ok({})}if(a=p.match(/^\/me\/blocks\/([^/]+)$/)){if(m==='DELETE')blocks[actor]=blocks[actor].filter(x=>x!==a[1]);else blocks[actor].push(a[1]);return ok({})}if(p==='/me/reports'){reports.push({actor,...b});return ok({})}return missing()}
+async function safetyPanel(app){const d=document.createElement('details');d.innerHTML='<summary>安全窓口（模型）</summary><p>足あとを隠す・ブロック・通報は画面内だけで模擬動作します。本人確認・実通報・運営審査はこの展示の対象外です。</p>';app.append(d)}
+function switchActor(id){actor=id;history.replaceState({},'','#home');document.querySelector('#modelActor').value=id;render()}
+
+
+const host=document.querySelector('#app');
+const toast=document.querySelector('#toast');
+const sessions={postMessage(){}};
+sessions.onmessage=()=>render();
+let generation=0;
+const node=(tag,text)=>Object.assign(document.createElement(tag),{textContent:text});
+// UX-CANDIDATE: presentation helpers only. No data access or writes.
+function ui(tag,text,cls){const el=node(tag,text);el.className=cls;return el}
+function group(parent,cls){const el=ui('div','',cls);parent.append(el);return el}
+function categoryLabel(parent,category,joined=false){
+  const badge=ui('span',category+(joined?' · 所属中':''),'kg-category');
+  badge.dataset.kind=category==='音楽'?'music':category==='地域'?'town':'other';parent.append(badge);
+}
+const viewNames={home:'ホーム',search:'探索',footprints:'足あと',self:'自分のプロフィール',profile:'人物',memberships:'所属コミュニティ',community:'コミュニティ',topic:'話題',post:'発言'};
+function action(parent,label,fn){
+  const b=node('button',label);
+  b.type='button';b.setAttribute('aria-label',label);b.className='text-link';
+  b.onclick=async()=>{if(b.disabled)return;b.disabled=true;try{await fn()}catch{if(b.isConnected)await render('通信結果は未確定です')}finally{b.disabled=false}};
+  parent.append(b);return b;
+}
+function navigate(params={}){
+  const query=new URLSearchParams(params).toString();
+  history.pushState({},'',query?'#'+query:'#home');
+  return render();
+}
+function clear(){
+  ++generation;
+  host.replaceChildren();
+  delete host.dataset.uxView;
+  toast.textContent='';
+}
+async function render(message=''){
+  clear();
+  const epoch=generation;
+  const active=()=>epoch===generation;
+  let csrf='';
+  async function api(path,method='GET',body){
+    if(!active())throw Error('stale');
+    const r=await modelFetch(path,{method,cache:'no-store',headers:{...(csrf?{'x-kg-session':csrf}:{}),...(method==='GET'?{}:{'Content-Type':'application/json','x-csrf-token':csrf})},body:body===undefined?undefined:JSON.stringify(body)});
+    const data=await r.json();
+    if(!active())throw Error('stale');
+    return [r.status,data];
+  }
+  async function get(path){
+    const [status,data]=await api(path);
+    if(status!==200)throw Object.assign(Error(),{status});
+    return data;
+  }
+  try{
+    const [code,me]=await api('/me');
+    if(code===401){
+      const f=node('form','');
+      f.innerHTML='<h1>Kit Gaw</h1><label>アカウント<input required name="login"></label><label>パスワード<input required type="password" name="password"></label><button>ログイン</button>';
+      f.prepend(ui('p','好きなこと、得意なことから人を知る。読むだけでも自由です。','kg-intro'));
+      f.onsubmit=async e=>{e.preventDefault();try{const [s]=await api('/auth/login','POST',Object.fromEntries(new FormData(f)));if(s===200){sessions.postMessage('login');await render()}else toast.textContent='ログインできません'}catch{if(active())render('通信結果は未確定です')}};
+      host.append(f);return;
+    }
+    if(code!==200)throw Error();
+    const actor=me.user_id;csrf=me.csrf;
+    const key='p5t-pending-'+actor;
+    const params=new URLSearchParams(location.hash.slice(1));
+    const view=params.get('view')||(params.has('target')?'profile':'home');
+    const target=params.get('target'),id=params.get('id');
+    const state=await get('/safety');
+    if(!active())return;
+    host.dataset.uxView=state.eligible?view:'safety';
+    const heading=node('h1','Kit Gaw · '+actor);heading.className='app-title';heading.setAttribute('aria-label',heading.textContent);host.append(heading);
+    const nav=node('nav','');nav.className='kg-nav';nav.setAttribute('aria-label','主要ナビゲーション');host.append(nav);
+    const link=(el,label,route)=>{const b=action(el,label,()=>navigate(route));if(el.tagName==='SECTION'||el.classList.contains('kg-list'))b.className='card list-item';if(el===nav&&route.view===view)b.setAttribute('aria-current','page');if(el===nav&&((route.view==='search'&&['community','topic','post','profile'].includes(view))||(route.view==='self'&&view==='memberships'&&!target)))b.dataset.sectionActive='true';return b};
+    if(state.eligible){
+      for(const [label,v] of [['ホーム','home'],['検索','search'],['足あと一覧','footprints'],['自分のプロフィール','self']])link(nav,label,{view:v});
+    }
+    const tools=group(nav,'kg-tools');
+    if(state.eligible){
+      action(tools,'戻る',()=>history.back());
+      action(tools,'再表示',()=>render());
+    }
+    action(tools,'ログアウト',async()=>{
+      clear();
+      const r=await modelFetch('/auth/logout',{method:'POST',headers:{'Content-Type':'application/json','x-csrf-token':csrf},body:'{}'});
+      if(r.ok){sessions.postMessage('logout');sessionStorage.removeItem(key);history.replaceState({},'','#home')}
+      await render(r.ok?'':'ログアウト結果は未確定です');
+    });
+    // HOME editorial candidate: move existing auxiliary controls out of the main nav.
+    const screen=node('section','');screen.className='screen kg-screen';host.append(screen);
+    if(state.eligible)host.append(tools);
+    if(state.eligible)screen.append(ui('p','現在地：'+(viewNames[view]||'画面'),'kg-location'));
+    toast.textContent=message;
+    const report=(kind,subject,revision,parent=screen)=>action(parent,'通報',async()=>{
+      if(!confirm('この対象を安全窓口に通報しますか？'))return;
+      const [s]=await api('/me/reports','POST',{kind,target:subject,...(revision?{observed_version:revision}:{}),body:'',reason:'SAFETY',request_id:modelId()});
+      await render(s===200?'通報を受け付けました':'通報できません');
+    });
+    async function visit(person,prior){
+      const req=prior||{target:person,id:modelId()};
+      if(!prior && sessionStorage.getItem(key))return;
+      sessionStorage.setItem(key,JSON.stringify(req));
+      try{
+        const [s,r]=await api('/profiles/'+person+'/open','POST',{request_id:req.id});
+        if(s===200&&r.state==='SUCCESS'){
+          sessionStorage.removeItem(key);return navigate({view:'profile',target:person,id:req.id});
+        }
+        if(r.state==='REJECTED')sessionStorage.removeItem(key);
+      }finally{if(active())await render()}
+    }
+    function author(person,parent=screen){
+      if(person===actor)link(parent,'自分のプロフィールを開く',{view:'self'});
+      else action(parent,person+' · '+people[person].display_name+'を訪問',()=>{if(confirm('プロフィールを開くと、この模型の相手に足あとが届きます。開きますか？'))return visit(person)}).dataset.action='open-profile';
+    }
+    function communities(rows,context={},parent=screen){
+      for(const c of rows){const b=link(parent,c.name,{view:'community',item:c.community_id,...context});b.classList.add('kg-community');if(c.category)b.dataset.kind=c.category==='音楽'?'music':c.category==='地域'?'town':'other';}
+    }
+    function posts(rows,inlineAuthors=false){
+      for(const p of rows){const card=group(screen,'kg-list kg-reading-card');if(p.author)card.append(ui('p','発言者 '+(people[p.author]?.display_name||p.author),'kg-byline'));const b=link(card,p.body,{view:'post',item:p.id});b.classList.add('kg-post');if(inlineAuthors&&p.author)author(p.author,card);}
+    }
+    const postKey='f32-pending-'+actor;
+    async function writePost(method,path,data,prior){
+      if(!active()||(!prior&&sessionStorage.getItem(postKey)))return;
+      const request_id=prior?.request_id||modelId();
+      const {body,...metadata}=data;
+      sessionStorage.setItem(postKey,JSON.stringify({method,path,metadata,request_id}));
+      try{
+        const [status]=await api(path,method,{...data,request_id});
+        if(status>=500)return render('発言の処理結果は未確定です');
+        sessionStorage.removeItem(postKey);
+        if(status!==200)return render(status===409?'更新されています。再確認してください':'変更できません');
+        if(method==='DELETE')return navigate({view:'self'});
+        return render('保存しました');
+      }catch{if(active())return render('発言の処理結果は未確定です')}
+    }
+    function editor(label,initial,save){
+      const box=node('label','発言本文');
+      const input=node('textarea','');
+      input.value=initial;box.append(input);screen.append(box);
+      action(screen,label,()=>save(input.value));
+    }
+    function removePost(post){
+      action(screen,'削除',()=>confirm('この発言を削除しますか？')&&writePost('DELETE','/me/posts/'+post.id,{version:post.revision}));
+    }
+    async function load(){
+      if(!state.eligible)return;
+      const pendingPost=JSON.parse(sessionStorage.getItem(postKey)||'null');
+      if(pendingPost){
+        const [s]=await api('/me/post-requests/'+pendingPost.request_id);
+        if(s===200){sessionStorage.removeItem(postKey);toast.textContent='発言の処理を確認しました'}
+        else{
+          screen.append(node('p','発言の処理結果は未確定です'));
+          action(screen,'受付状態を再確認',()=>render());
+          if(s===404){
+            const {method,path,metadata}=pendingPost;
+            if(method==='DELETE')action(screen,'同じ削除を再送',()=>confirm('削除を再送しますか？')&&writePost(method,path,metadata,pendingPost));
+            else editor('同じ受付番号で再送','',body=>writePost(method,path,{...metadata,body},pendingPost));
+          }
+          if(s===404)action(screen,'未受付の操作を終了',()=>{if(confirm('受付記録がありません。この操作を終了しますか？')){sessionStorage.removeItem(postKey);return render()}});
+          return;
+        }
+      }
+      const pending=JSON.parse(sessionStorage.getItem(key)||'null');
+      if(pending){
+        const [s,r]=await api('/me/visit-requests/'+pending.id);
+        if(s===200&&r.state==='SUCCESS'){
+          sessionStorage.removeItem(key);
+          history.replaceState({},'','#'+new URLSearchParams({view:'profile',target:pending.target,id:pending.id}));return render();
+        }
+        if(r.state==='REJECTED')sessionStorage.removeItem(key);
+        else{
+          screen.append(node('p','訪問結果は未確定です'));
+          if(s===404||r.state==='PENDING')action(screen,'同じ訪問を再開',()=>visit(pending.target,pending));
+          return;
+        }
+      }
+      const item=encodeURIComponent(params.get('item')||'');
+      const ctx=target&&id?{target,id}:{};
+      const detail=()=>get('/profiles/'+encodeURIComponent(target||'')+'?requestId='+encodeURIComponent(id||''));
+      const title=s=>{const h=node('h2',s);h.className='screen-title';h.setAttribute('aria-label',s);screen.append(h)};
+      if(view==='home'||view==='footprints'){
+        const summary=await get('/me/home-summary');
+        title(view==='home'?'ホーム':'足あと一覧');
+        const homeSelf=view==='home'?await get('/me/profile'):null;
+        if(view==='home'){
+          const hero=group(screen,'kg-hero');hero.append(ui('p','Kit Gaw','kg-editorial-wordmark'),ui('p','あなたがかがやける場所がきっとある。','kg-intro'),ui('p','好きな話題を読んで、人を知る。人物を訪問すると相手に足あとが届きます。','kg-explainer'));
+          hero.firstChild.setAttribute('aria-hidden','true');
+          const tiles=group(screen,'kg-editorial-grid');
+          link(tiles,'好きな話題を探す',{view:'search'}).classList.add('kg-editorial-tile','kg-editorial-search');
+          const foot=link(tiles,'届いた足あとを見る',{view:'footprints'});foot.classList.add('kg-editorial-tile','kg-editorial-foot');foot.dataset.count=String(summary.count);
+          link(tiles,'所属コミュニティ',{view:'memberships'}).classList.add('kg-editorial-tile','kg-editorial-members');
+          link(tiles,homeSelf.display_name+' · プロフィールを見る',{view:'self'}).classList.add('kg-editorial-tile','kg-editorial-self');
+        }
+        screen.append(ui('h3','届いた足あと '+summary.count+'人','kg-foot-title'));
+        if(!summary.count)screen.append(ui('p','まだ足あとはありません','kg-empty'));
+        for(const v of summary.visitors){
+          const visitCard=group(screen,'kg-visit-card');visitCard.append(ui('p',v.display_name+'の足あと','kg-visit-name'),ui('p',v.last_visited_at+' · 共通 '+v.common_count,'kg-visit-meta'));
+          if(view==='footprints'){
+            const personActions=group(visitCard,'kg-person-actions');author(v.viewer_id,personActions);
+            const safetyActions=group(visitCard,'kg-safety-actions');
+            for(const [label,path] of [['隠す','/me/footprints/'+v.viewer_id+'/hidden'],['ブロック','/me/blocks/'+v.viewer_id]]){
+              action(safetyActions,label,async()=>{if(confirm(label+'？')){const [s]=await api(path,'PUT',{});await render(s===200?'設定しました':'設定できません')}});
+            }
+            report('footprint',v.viewer_id,undefined,safetyActions);
+          }
+        }
+        if(view==='home'){
+          screen.append(node('h3','参加中コミュニティ'));communities(summary.memberships);
+          screen.append(node('h3','人物を探す'),ui('p','訪問すると足あとが届きます。','kg-explainer'));for(const person of await get('/members'))author(person);
+        }
+      }else if(['self','profile','memberships'].includes(view)){
+        const other=view==='profile'||!!target;
+        const p=other?await detail():await get('/me/profile');
+        const rows=other?p.memberships:(await get('/me/home-summary')).memberships;
+        if(view==='memberships'){title(p.display_name+'の所属');communities(rows,ctx);return}
+        title(p.display_name+'のプロフィール');screen.append(ui('p',p.bio,'kg-profile-bio'));
+        screen.append(node('h3','参加コミュニティ'));communities(rows,ctx);link(screen,'所属コミュニティ',{view:'memberships',...ctx});screen.append(node('h3','残した発言'));posts(other?p.activity:await get('/me/activity'));
+        if(!other)for(const hidden of await get('/me/restricted-posts')){screen.append(node('p','表示制限中の発言'));removePost(hidden)}
+        if(other)report('profile',target);
+      }else if(view==='search'){
+        const q=params.get('q')||'',category=params.get('category')||'';
+        const rows=await get('/catalog/communities?'+new URLSearchParams({q,category}));
+        title('コミュニティ検索');
+        const f=node('form','');f.innerHTML='<label>検索語<input name="q"></label><label>カテゴリ<select name="category"><option value="">すべて</option><option>地域</option><option>音楽</option></select></label><button>絞り込む</button>';
+        f.elements.q.value=q;f.elements.category.value=category;
+        f.onsubmit=e=>{e.preventDefault();navigate({view,...Object.fromEntries(new FormData(f))})};screen.append(f);
+        for(const c of rows){const card=group(screen,'kg-list kg-community-card');categoryLabel(card,c.category,c.joined);communities([c],{},card);if(c.description)card.append(ui('p',c.description,'kg-description'))}
+        if(!rows.length)screen.append(node('p','該当なし'));
+      }else if(view==='community'){
+        if(target){const p=await detail();if(!p.memberships.some(c=>c.community_id===params.get('item')))throw Object.assign(Error(),{status:403})}
+        const c=await get('/catalog/communities/'+item);title(c.name);categoryLabel(screen,c.category,c.joined);screen.append(ui('p',c.description,'kg-description'),node('h3','話題'));
+        for(const t of c.topics)link(screen,t.title+' · '+t.post_count+'件',{view:'topic',item:t.id});
+        action(screen,c.joined?'所属を外す':'所属する',async()=>{
+          if(target)await detail();
+          const ids=(await get('/me/memberships')).map(r=>r.community_id);
+          const [s]=await api('/me/memberships','PUT',{ids:c.joined?ids.filter(x=>x!==c.community_id):[...ids,c.community_id]});await render(s===200?'保存しました':'保存できません');
+        });
+      }else if(view==='topic'){
+        const t=await get('/catalog/topics/'+item);title(t.title);screen.append(ui('p','発言を読むだけでも、自由です。人物を訪問すると相手に足あとが届きます。','kg-explainer'));posts(t.posts,true);
+        if((await get('/me/memberships')).some(m=>m.community_id===t.community_id))editor('投稿','',body=>writePost('POST','/me/posts',{topic_id:t.id,body}));
+        link(screen,'元のコミュニティ',{view:'community',item:t.community_id});
+      }else if(view==='post'){
+        const p=await get('/catalog/posts/'+item);title('発言');const article=group(screen,'kg-article');article.append(ui('p','発言者 '+(people[p.author]?.display_name||p.author),'kg-byline'),ui('p',p.body,'kg-statement'),ui('p','発言した人 · 訪問すると足あとが届きます（自分以外）。','kg-explainer'));author(p.author,article);
+        if(p.author===actor&&p.revision){editor('編集を保存',p.body,body=>writePost('PATCH','/me/posts/'+p.id,{version:p.revision,body}));removePost(p)}
+        link(screen,'元のトピック',{view:'topic',item:p.topic_id});if(p.author!==actor)report('post',p.id,p.revision);
+      }else throw Object.assign(Error(),{status:404});
+    }
+    await load();
+    if(!active())return;
+    const safety=node('aside','');host.append(safety);
+    await safetyPanel(safety,api,csrf,async result=>{
+      if(!active())return;
+      const next=generation+1;await render();
+      if(generation!==next||host.querySelector('h1')?.textContent!==('Kit Gaw · '+actor))return;
+      const panel=host.querySelector('details');
+      if(panel){panel.open=true;panel.querySelector('pre').textContent=JSON.stringify(result,null,2)}
+    });
+  }catch(e){
+    if(!active())return;
+    host.replaceChildren(node('h2',[401,403,404].includes(e.status)?'閲覧できません':'通信結果は未確定です'));
+    action(host,'ホーム',()=>navigate());action(host,'再表示',()=>render());
+  }
+}
+addEventListener('popstate',()=>render());
+addEventListener('pagehide',clear);
+addEventListener('pageshow',e=>{if(e.persisted)render()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)clear();else render()});
+render();
+</script></body></html>
